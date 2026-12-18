@@ -6,7 +6,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.json",
-    "test": "npm run build && node --test dist/health.test.js"
+    "test": "npm run build && node --test dist/health.test.js dist/intake-candidate.test.js"
   },
   "dependencies": {
     "fastify": "5.12.10"

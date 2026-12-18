@@ -21,6 +21,8 @@ Review read-only selesai melalui Codex native dengan **GPT-6.3 Astra, Ultra**, e
 
 **Keputusan John, 18 Desember 2026 (16.42 WIB):** bukti penerimaan uji P0A menampilkan label **ID tiket** menggunakan `ticket_id` yang sudah ada (UUID), identik saat dibuat dan dicek. Tidak ada `ticket_number`, kolom, atau format nomor bisnis baru; keputusan kontrak lainnya dan G2 tetap terbuka.
 
+**Preview cloud untuk review FE/BE:** [kontrak dua operasi dan verifikasinya](../api-specs/review/tl-s1-01/README.md) memperlihatkan kandidat receipt GET dan 400 khusus intake tanpa mengubah OpenAPI dasar. Kebijakan replay/waktu, penegakan runtime, dan persetujuan G2 tetap terbuka.
+
 ## Checklist review kontrak
 
 - [ ] FE/BE membandingkan contoh sukses, validasi, sesi habis, scope berubah, 404 belum terkonfirmasi, dan konflik kunci.

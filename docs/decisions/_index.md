@@ -6,6 +6,7 @@ Format catatan: tanggal, pemutus, keputusan, alasan, alternatif yang ditolak, st
 
 | Tanggal | Catatan | Status |
 | --- | --- | --- |
+| 2026-12-19 | [Batas produk, demo dan input P0A](2026-12-19-p0a-demo-scope-and-input.md) | John menyetujui batas sintetis, katalog, bukti minimum dan aturan input; G2 belum ditutup. |
 | 2026-12-19 | [Replay, waktu, dan pemulihan intake](2026-12-19-p0a-intake-replay-and-recovery.md) | Empat pilihan perilaku disepakati untuk P0A sintetis; OpenAPI dan G2 masih terbuka. |
 | 2026-12-18 | [Desain pondasi uji lokal P0A](2026-12-18-p0a-local-foundation-decisions.md) | PostgreSQL lokal, OIDC lokal, sesi server, undangan privat, receipt 24 jam dan retensi 7 hari dipilih untuk uji lokal; belum diimplementasikan. |
 | 2026-12-18 | [Draft perilaku intake dan receipt](2026-12-18-p0a-intake-behavior-draft.md) | Perilaku layar intake/receipt untuk uji lokal. Sebagian: bentuk kontrak dan pemulihan sesi masih terbuka. |

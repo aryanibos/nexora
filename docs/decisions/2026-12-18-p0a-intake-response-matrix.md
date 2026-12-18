@@ -12,6 +12,8 @@
 
 Pilihan desain respons disepakati untuk uji lokal sintetis. Perbandingan dokumen ini bukan persetujuan kontrak atau bukti runtime; OpenAPI tetap usulan.
 
+**Pembaruan 19 Desember:** [empat pilihan replay, waktu, expiry, dan 503](2026-12-19-p0a-intake-replay-and-recovery.md) melengkapi keputusan awal di bawah.
+
 **Cakupan:** `createTicket` (`POST /orgs/{orgId}/tickets`) dan `getMutationReceipt` (`GET /orgs/{orgId}/mutation-receipt`). [OpenAPI P0](../api-specs/openapi-p0.yaml) memakai prefix `/api/v1`. [Draft perilaku intake](2026-12-18-p0a-intake-behavior-draft.md) tetap acuan perilaku layar.
 
 | Kasus | Pilihan desain | Temuan di OpenAPI saat dicek |
@@ -40,6 +42,6 @@ Tanya jawab desain intake selesai. Perbandingan OpenAPI dan rincian teknis di ba
 1. Bagaimana GET untuk operasi create menjamin bukti dengan tiga informasi yang sama, tanpa mengubah kontrak receipt operasi lain secara tidak sengaja.
 2. Skema detail validasi per kolom pada 400 khusus intake dan batas penggunaan 422 yang sekarang dideklarasikan. `TicketCreate` saat ini hanya punya `minLength: 1`; batas lokal 120/2.000 dan cara menghitungnya belum masuk schema.
 3. Prioritas pemetaan 401/403/404 dan bentuk 404 yang konsisten. Pertahankan akses berdasarkan aktor, workspace, operasi dan izin saat ini; jangan bocorkan data di luar scope.
-4. Semantik replay identik; kode aplikasi untuk konflik payload; awal waktu jendela 24 jam, respons setelah kedaluwarsa, serta pemetaan 410/429/503 yang sudah ada tetapi belum diputuskan di putaran ini. Timeout/hasil belum pasti tidak memicu kirim ulang otomatis.
+4. Pemetaan teknis keputusan replay/24 jam/503 pada pembaruan 19 Desember; kode aplikasi untuk konflik payload, perilaku 410/429 dan bentuk respons setelah kedaluwarsa. Timeout/hasil belum pasti tidak memicu kirim ulang otomatis.
 
 [Acuan operasi tiket](../api-specs/04-tickets.md) · [Q-04](2026-12-17-q04-p0a-receipt-first.md) · [Status pondasi dan Sprint 1](../task-breakdown/status.md). BA, OpenAPI, kode, dan status UAT tidak berubah; `TL-S1-01` dalam review ([paket review](../task-breakdown/tl-s1-01-p0a-review.md)).

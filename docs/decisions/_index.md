@@ -6,6 +6,7 @@ Format catatan: tanggal, pemutus, keputusan, alasan, alternatif yang ditolak, st
 
 | Tanggal | Catatan | Status |
 | --- | --- | --- |
+| 2026-12-19 | [Replay, waktu, dan pemulihan intake](2026-12-19-p0a-intake-replay-and-recovery.md) | Empat pilihan perilaku disepakati untuk P0A sintetis; OpenAPI dan G2 masih terbuka. |
 | 2026-12-18 | [Desain pondasi uji lokal P0A](2026-12-18-p0a-local-foundation-decisions.md) | PostgreSQL lokal, OIDC lokal, sesi server, undangan privat, receipt 24 jam dan retensi 7 hari dipilih untuk uji lokal; belum diimplementasikan. |
 | 2026-12-18 | [Draft perilaku intake dan receipt](2026-12-18-p0a-intake-behavior-draft.md) | Perilaku layar intake/receipt untuk uji lokal. Sebagian: bentuk kontrak dan pemulihan sesi masih terbuka. |
 | 2026-12-18 | [Matriks respons intake dan review OpenAPI](2026-12-18-p0a-intake-response-matrix.md) | Pilihan 201/200/400/401/403/404/409 untuk `createTicket` dan `getMutationReceipt`; OpenAPI belum diubah. Sebagian: skema final dalam review. |

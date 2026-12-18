@@ -15,7 +15,7 @@ Pilihan ID tiket sudah dikonfirmasi John: gunakan `ticket_id` yang sama pada has
 
 Pola key kandidat dibatasi 1–128 karakter ASCII alfanumerik, underscore, atau tanda hubung. Validasi GET tersebut hanya berlaku untuk intake; header shared tidak diubah. Judul/deskripsi menolak teks yang hanya whitespace, tanpa mengubah nilai input lainnya.
 
-Tidak ada otomatisasi POST. Status POST untuk replay identik, awal jendela 24 jam, perilaku batas dan penanda expiry setelah purge, pemulihan re-login, dan implementasi `410/429/503` masih perlu keputusan/peninjauan. Retensi 7 hari tidak dinaikkan. Review detail tiket (`description` yang belum dijamin) dicatat terpisah dan tidak dimasukkan diam-diam ke preview ini.
+Tidak ada otomatisasi POST. [Pilihan replay 201, awal jendela 24 jam, penanganan kedaluwarsa dan 503](../../../decisions/2026-12-19-p0a-intake-replay-and-recovery.md) sudah dicatat untuk desain. Pemetaan teknis, penanda expiry setelah purge, pemulihan re-login dan detail `410/429/503` tetap dalam review. Retensi 7 hari tidak dinaikkan. Review detail tiket (`description` yang belum dijamin) dicatat terpisah dan tidak dimasukkan diam-diam ke preview ini.
 
 ## Verifikasi statis
 

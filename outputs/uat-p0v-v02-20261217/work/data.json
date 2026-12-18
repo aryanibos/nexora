@@ -1,0 +1,169 @@
+{
+  "rows": [
+    [
+      "UAT-P0V-13.02",
+      "AC-13.02",
+      "UAT Bisnis",
+      "Membandingkan dua kelompok",
+      "Manajer / PO",
+      "Gunakan dataset sintetis dengan aturan kelayakan/kelompok versi uji yang sudah terkunci. Assisted: A01 saran valid, A02 abstain lalu manual, A03 timeout dan terbuka pada akhir periode, A04 data waktu tidak lengkap. Manual: C01–C03 lengkap, C04 terbuka. Semua ID awal eligible.",
+      "1. Catat versi definisi, periode, aturan kelayakan, dan pembagian awal: 4 tiket manual dan 4 tiket berbantuan AI. Simpan catatan acuan kelompok serta tipe/prioritas yang ada di fixture.\n2. Buka laporan sebagai Manajer/PO. Pilih versi dan periode yang sama. Cocokkan jumlah eligible, jumlah yang dianalisis, dan karakteristik kasus dengan data acuan.\n3. Periksa bahwa A02 (tanpa saran), A03 (timeout), dan A04 (data kurang) tidak dipindah ke kelompok manual atau dibuang dari kelompok awal. Bandingkan kategori data hilang, tiket masih terbuka, dan hasil lengkap.",
+      "Laporan menampilkan kelompok awal 4 manual dan 4 berbantuan AI, beserta versi, karakteristik, eligible dan jumlah yang dianalisis sesuai metode fixture. A02/A03/A04 tetap di kelompok awal. Data hilang (A04) dan hasil belum diketahui (A03/C04) dipisahkan dan tidak ditampilkan sebagai waktu nol.\nBukti: tabel acuan pembagian awal dan tangkapan ringkasan dengan penyebut, eksklusi dan status tiap kelompok yang disamarkan.",
+      "NXAC-FR-07-B"
+    ],
+    [
+      "UAT-P0V-13.09",
+      "AC-13.09",
+      "UAT + QA",
+      "Ketepatan rute dan salah penugasan",
+      "Manajer / PO + QA Data",
+      "Fixture berbantuan AI berisi 6 tiket eligible (A01–A06). Saran sah A01–A04; label independen: A01/A02 cocok, A03 tidak cocok, A04 belum berlabel. A05/A06 abstain. A01–A05 ditugaskan dengan tindak lanjut sebanding. A03 dialihkan dua kali karena salah tujuan; A05 sekali karena beban.",
+      "1. Simpan kontrol label independen dan event penugasan. Hitung M02 dari A01–A03 (yang valid dan berlabel); catat A04 sebagai belum berlabel, bukan label salah.\n2. Untuk M03, hitung berapa tiket yang dialihkan karena salah tujuan sedikitnya sekali di antara 5 tiket assigned yang sebanding. Pisahkan alasan pembagian beban (A05). Hitung M05 atas 6 tiket eligible.\n3. Buka laporan dengan periode dan definisi fixture yang sama. Cocokkan pembilang, penyebut, alasan reassign dan cakupan/abstensi secara terpisah.",
+      "M02 = 2/3; A04 masuk cakupan, tidak masuk penyebut akurasi. M03 = 1/5; dua event A03 dihitung satu tiket dan A05 tidak dihitung sebagai salah rute. M05: cakupan 4/6, abstensi 2/6. Jumlah sumber tiap metrik dapat diperiksa.\nBukti: kontrol per ID/label/reason dan cuplikan M02, M03, M05 dengan pembilang dan penyebut. Angka tersebut hasil fixture, bukan target.",
+      "NXAC-FR-07-A\nNXAC-FR-07-B"
+    ],
+    [
+      "UAT-P0V-13.10",
+      "AC-13.10",
+      "UAT + QA",
+      "Biaya per tiket dan cakupan data",
+      "Manajer / PO + QA Data/Finance",
+      "Dua kelompok sintetis, 4 tiket eligible per kelompok; waktu/hasil lengkap 3 pada masing-masing kelompok. Biaya operasi untuk semua 4 tiket tercatat (Rp sintetis). Manual: penyedia 0, infra 8.000, retry 0, tenaga kerja 22.000, rework 4.000, dukungan 6.000, pelatihan awal 16.000. Berbantuan: 12.000, 8.000, 4.000, 16.000, 4.000, 4.000, pelatihan awal 20.000. Biaya penyedia tidak mencakup retry.",
+      "1. A. Ambil definisi biaya yang terkunci. Rekonsiliasi penyedia, infra, retry, tenaga kerja, rework dan dukungan. Simpan pelatihan awal terpisah dan gunakan 4 eligible, bukan 3 hasil lengkap, sebagai penyebut M08.\n2. B. Buka laporan M08/M12 dan bandingkan total, biaya per tiket, biaya awal, jumlah eligible/analisis, serta alasan ketidaklengkapan dengan fixture.\n3. C. Pada salinan fixture, hilangkan satu catatan biaya yang sebelumnya terisi. Lihat apakah laporan memperlihatkan ketidakpastian dan tidak diam-diam memasukkan nol.",
+      "A/B: biaya operasional manual Rp40.000 / 4 = Rp10.000 per tiket; berbantuan Rp48.000 / 4 = Rp12.000. Pelatihan awal Rp16.000/Rp20.000 terpisah. M12 memperlihatkan 4 eligible, 3 hasil lengkap per kelompok, dan data yang belum lengkap. C: biaya hilang terlihat dan kesimpulan yang terdampak tidak disajikan sebagai angka lengkap.\nBukti: hitung acuan, ringkasan M08/M12 sebelum/sesudah varian, serta versi definisi. Angka adalah fixture, bukan biaya atau sasaran riil.",
+      "NXAC-FR-07-A\nNXAC-FR-07-B\nNXAC-NFR-03-B"
+    ],
+    [
+      "UAT-P0V-13.11",
+      "AC-13.11",
+      "UAT Bisnis",
+      "Definisi dan sasaran ditetapkan sebelum uji coba",
+      "Manajer / PO",
+      "Dua fixture rencana evaluasi: baseline disetujui untuk uji dan baseline sintetis yang belum cukup. Belum ada hasil kelompok yang terlihat. Siapkan versi persetujuan simulasi, kelompok, durasi, jumlah kasus, dan batas biaya untuk uji; bukan persetujuan proyek.",
+      "1. A. Sebelum membuka hasil, catat semua definisi M01–M13, target dan batas biaya fixture, kelompok, periode serta jumlah kasus. Periksa waktu dan versi persetujuan yang terkunci.\n2. B. Buka hasil simulasi setelah versi dikunci. Cocokkan laporan dengan versi tersebut, lalu pastikan revisi sesudah hasil tidak ditampilkan seolah-olah menjadi versi sebelum hasil.\n3. C. Pada fixture dengan baseline belum cukup, periksa bagaimana evaluasi menampilkan statusnya, tanpa mengganti sasaran atau mengklaim hasil.",
+      "A/B: versi definisi, target, biaya, kelompok, durasi dan jumlah kasus terkunci sebelum hasil terlihat. Riwayat membedakan versi sebelum dan sesudah hasil. C: evaluasi ditampilkan belum konklusif, bukan Lulus, Go, atau angka target rekaan.\nBukti: register versi dan waktu persetujuan simulasi, acuan waktu akses hasil, serta cuplikan status belum konklusif.",
+      "NXAC-FR-07-B"
+    ]
+  ],
+  "methods": [
+    "UAT Bisnis",
+    "UAT + QA",
+    "QA Teknis"
+  ],
+  "counts": [
+    2,
+    2,
+    0
+  ],
+  "refs": [
+    "NXAC-FR-07-A",
+    "NXAC-FR-07-B",
+    "NXAC-NFR-03-B"
+  ],
+  "guide": {
+    "5": "Verifikasi evaluasi pilot dengan data sintetis. Sumber: Acceptance Criteria berfase P0V pada NEXORA_BA_UserStory_AC_v0.2.xlsx, US-13 (BA Approval: Draft).",
+    "17": [
+      "Akun dan organisasi",
+      "Gunakan akun Manajer/PO dengan akses agregat yang sah. QA Data atau Finance membantu rekonsiliasi bila dibutuhkan. Pakai dataset sintetis dan simpan hanya bukti yang disamarkan."
+    ],
+    "18": [
+      "Kelompok dan dataset",
+      "Siapkan kelompok manual dan berbantuan, label independen, event penugasan, catatan penggunaan dan biaya. P0A/P0B hanya prasyarat laporan, bukan kasus tambahan."
+    ],
+    "19": [
+      "Versi dan prasyarat",
+      "Gunakan definisi M01–M13 dan versi rencana yang terkunci sebelum hasil. Angka fixture hanya untuk mengecek hitungan. Bila persetujuan atau fixture belum tersedia, tandai Terblokir."
+    ],
+    "22": [
+      "UAT Bisnis",
+      "Manajer/PO memeriksa laporan dan versi rencana, lalu mencatat hasil yang terlihat."
+    ],
+    "23": [
+      "UAT + QA",
+      "Penguji bisnis melihat hasil, lalu QA Data/Finance mencocokkan hitungan, penyebut, sumber atau bukti versi dengan fixture yang disamarkan."
+    ],
+    "24": [
+      "QA Teknis",
+      "Kategori tetap tersedia sesuai format P0A/P0B. Tidak ada kasus P0V yang hanya QA teknis."
+    ],
+    "25": [
+      "Urutan alur utama",
+      "Mulai AC-13.11 untuk definisi dan rencana. Lanjut AC-13.02, lalu AC-13.09 dan AC-13.10. Gunakan fixture terpisah untuk varian data kurang."
+    ],
+    "26": [
+      "Merekam hasil",
+      "Isi status, hasil aktual, bukti, penguji, tanggal dan ID defect bila ada di Hasil Uji. Jika ada varian A/B/C, catat hasil dan bukti masing-masing dalam baris yang sama."
+    ],
+    "27": [
+      "Keputusan status",
+      "Lulus hanya bila semua subcek sesuai. Jika menyimpang, beri Gagal. Jika tidak dapat dilanjutkan karena prasyarat, beri Terblokir. Tidak berlaku memerlukan alasan."
+    ],
+    "30": [
+      "Workbook BA",
+      "NEXORA_BA_UserStory_AC_v0.2.xlsx | Acceptance Criteria: 4 AC P0V untuk US-13. ID Kriteria PRD disalin dari BA."
+    ],
+    "31": [
+      "Acuan PRD/QA",
+      "NEXORA v0.2 | Dokumen 04 Master PRD, 14 Testing QA Strategy, 18 Product Release Strategy, serta appendix Requirements Traceability."
+    ]
+  },
+  "headers": [
+    "ID Kasus Uji",
+    "ID AC",
+    "Cara verifikasi",
+    "Skenario",
+    "Peran penguji",
+    "Prasyarat",
+    "Langkah uji",
+    "Expected result",
+    "ID Kriteria PRD"
+  ],
+  "resultHeaders": [
+    "ID Kasus Uji",
+    "ID AC",
+    "Cara verifikasi",
+    "Status",
+    "Hasil aktual",
+    "Bukti / referensi",
+    "ID defect",
+    "Penguji",
+    "Tanggal uji"
+  ],
+  "columns": {
+    "Panduan": {
+      "A": 2.77734375,
+      "B": 23,
+      "C": 16,
+      "D": 17,
+      "E": 18,
+      "F": 19,
+      "G": 22,
+      "H": 18
+    },
+    "Test Case P0A": {
+      "A": 2.77734375,
+      "B": 21,
+      "C": 13,
+      "D": 15,
+      "E": 26,
+      "F": 22,
+      "G": 38,
+      "H": 53,
+      "I": 44,
+      "J": 20
+    },
+    "Hasil Uji": {
+      "A": 2.77734375,
+      "B": 21,
+      "C": 13,
+      "D": 15,
+      "E": 17,
+      "F": 37,
+      "G": 28,
+      "H": 16,
+      "I": 19,
+      "J": 16
+    }
+  },
+  "inputRelative": "../../../docs/uat/NEXORA_UAT_P0B_v0.2.xlsx"
+}

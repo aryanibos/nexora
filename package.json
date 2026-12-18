@@ -1,0 +1,36 @@
+{
+  "name": "nexora-local-foundation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NEXORA local Sprint 0 foundation; not the product application.",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build --workspace @nexora/api && node tooling/dev.mjs",
+    "typecheck": "npm run typecheck --workspaces",
+    "lint": "oxlint --deny correctness apps tooling",
+    "format": "oxfmt apps tooling package.json .oxlintrc.json .oxfmtrc.json",
+    "format:check": "oxfmt --check apps tooling package.json .oxlintrc.json .oxfmtrc.json",
+    "test": "node --test tooling/local-config.test.mjs && npm run test --workspace @nexora/api",
+    "test:contracts": "node --test tooling/foundation-contract.test.mjs",
+    "build": "npm run build --workspaces",
+    "check:fast": "npm run typecheck && npm run lint && npm run test:contracts && npm run test",
+    "check": "npm run check:fast && npm run format:check && npm run build",
+    "test:e2e": "npm run build --workspace @nexora/api && node tooling/browser-smoke.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.2",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "playwright-core": "1.66.0",
+    "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": "24.x",
+    "npm": ">=11 <12"
+  },
+  "packageManager": "npm@11.12.1"
+}

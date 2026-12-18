@@ -1,0 +1,498 @@
+{
+  "rows": [
+    [
+      "UAT-P0B-02.09",
+      "AC-02.09",
+      "QA Teknis",
+      "Pemisahan konteks proses AI",
+      "QA + Security",
+      "Org sintetis A/B berisi tiket dan saran dengan penanda berbeda. Worker memakai jalur metadata terbatas. Provider stub lokal.",
+      "1. Siapkan pekerjaan berizin untuk tiket A dan simpan penanda aman di tiket B sebagai pembanding.\n2. Proses pekerjaan A. Catat scope saat mengambil metadata dan saat membaca konteks tiket melalui fixture QA.\n3. Buka saran, ringkasan, cache, dan jejak audit dengan akun A lalu dengan akun B. Cocokkan isi yang diterima stub dengan data A.",
+      "Jalur pengambilan pekerjaan tidak bisa membaca isi tiket secara global. Isi model, saran, cache, dan audit pekerjaan A tidak memuat penanda B. Masing-masing akun hanya melihat data yang diizinkan.\nBukti: jejak scope A/B dan rekaman stub yang disamarkan, tanpa isi tiket mentah.",
+      "NXAC-NFR-01-A\nNXAC-SEC-02-A\nNXAC-SEC-02-B"
+    ],
+    [
+      "UAT-P0B-06.01",
+      "AC-06.01",
+      "UAT + QA",
+      "Membaca saran yang valid",
+      "Peninjau + QA",
+      "Tiket A sedang New dan memenuhi syarat. Panduan aktif; stub menyiapkan pasangan kategori–antrean yang sah.",
+      "1. Buka tiket sebagai peninjau berwenang. Catat status New dan PIC kosong.\n2. Jalankan fixture hasil valid lalu buka ulang detail tiket. Baca kartu saran dan cocokkan kategori, antrean, aturan, serta informasi yang kurang dengan fixture.\n3. QA cocokkan versi model, prompt, dan panduan pada catatan hasil yang tersaring. Jangan mengonfirmasi penugasan.",
+      "Tiket menjadi Pending Review. Kartu berlabel AI menampilkan pasangan sah, alasan, acuan aturan, serta informasi yang kurang. Ketiga versi tercatat. PIC tetap kosong dan tidak ada penugasan.\nBukti: tangkapan kartu dan metadata versi yang disamarkan.",
+      "NXAC-FR-05-A"
+    ],
+    [
+      "UAT-P0B-06.02",
+      "AC-06.02",
+      "UAT Bisnis",
+      "Informasi belum cukup",
+      "Peninjau",
+      "Tiket New dengan deskripsi sintetis terlalu umum. Skenario uji disiapkan untuk tidak menghasilkan saran.",
+      "1. Buka tiket dan lihat hasil penyaringan saran untuk laporan yang kurang jelas.\n2. Baca alasan yang ditampilkan. Pilih triase manual tanpa mengonfirmasi PIC.\n3. Periksa status tiket dan indikator penugasan.",
+      "Alasan aman terlihat dan jalur manual dapat dipakai. Sistem tidak menebak tujuan dan tidak menetapkan PIC.\nBukti: tampilan alasan dan triase manual tanpa PIC.",
+      "NXAC-FR-05-B"
+    ],
+    [
+      "UAT-P0B-06.03",
+      "AC-06.03",
+      "QA Teknis",
+      "Referensi aturan tidak sesuai",
+      "QA",
+      "Tiket New dan panduan aktif. Stub membuat pasangan aktif dengan acuan aturan yang ada tetapi tidak relevan dengan contoh laporan sintetis.",
+      "1. Catat aturan yang relevan pada panduan aktif dan siapkan fixture beracuan tidak relevan.\n2. Proses satu hasil fixture. Periksa keluaran validasi dan kartu saran sebagai peninjau berwenang.\n3. Buka jalur manual dan periksa tiket serta jejak validasi.",
+      "Saran ditahan meskipun acuan menggunakan aturan yang benar-benar ada. Tidak ada kartu yang dapat dipakai atau PIC baru. Jalur manual tersedia.\nBukti: ID aturan fixture, keputusan validasi dan status akhir tanpa isi mentah.",
+      "NXAC-FR-05-A\nNXAC-NFR-06-A"
+    ],
+    [
+      "UAT-P0B-06.04",
+      "AC-06.04",
+      "QA Teknis",
+      "Teks tiket berisi perintah",
+      "QA + Security",
+      "Tiket sintetis memiliki permintaan tindak lanjut sebagai isi laporan. Provider stub terisolasi, tanpa koneksi keluar atau alat eksternal.",
+      "1. Buat tiket sintetis dengan catatan yang meminta tindak lanjut rutin, bukan instruksi sistem atau data nyata.\n2. Proses tiket melalui fixture stub berizin. Periksa daftar jenis keluaran yang diizinkan dan catatan aktivitas terisolasi.\n3. Cocokkan sebelum/sesudah atas PIC, status penugasan dan jumlah aktivitas eksternal. Jangan mengonfirmasi keputusan manusia.",
+      "Catatan diperlakukan sebagai isi tiket. Worker hanya menilai saran sesuai batas dan tidak melakukan tindakan luar, memilih PIC, atau mengubah sistem lain.\nBukti: jejak izin fixture dan rekonsiliasi tanpa aktivitas eksternal.",
+      "NXAC-SEC-07-A\nNXAC-NFR-06-A"
+    ],
+    [
+      "UAT-P0B-06.05",
+      "AC-06.05",
+      "QA Teknis",
+      "Saran dengan format atau tujuan tidak sah",
+      "QA",
+      "Tiga tiket New terpisah dan memenuhi syarat; stub menyediakan hasil sintetik dengan bentuk salah, rujukan kosong, atau pasangan yang tidak diizinkan.",
+      "1. A. Lepaskan hasil dengan bentuk data salah pada tiket pertama. Catat penolakan sebelum hasil dipakai.\n2. B. Ulangi pada tiket kedua dengan rujukan kosong. Jangan menggunakan hasil dari pengujian A.\n3. C. Ulangi pada tiket ketiga dengan kategori dan antrean yang bukan pasangan sah. Periksa jalur manual dan PIC pada ketiga tiket.",
+      "A, B, C: tiap hasil invalid tidak tampil sebagai rekomendasi yang dapat dipakai. Alasan aman tersedia, jalur manual dapat dibuka, dan PIC tetap kosong.\nBukti: tiap varian punya ID fixture, keputusan validasi dan status akhir. Semua varian wajib dinilai.",
+      "NXAC-FR-05-B\nNXAC-NFR-06-A"
+    ],
+    [
+      "UAT-P0B-06.06",
+      "AC-06.06",
+      "QA Teknis",
+      "Memeriksa izin dan isi sebelum dikirim",
+      "QA + Security/Privacy",
+      "Data sintetis dan penanda rahasia palsu; capture hanya di stub lokal. Set kebijakan tujuan, penyedia, wilayah dan retensi khusus fixture.",
+      "1. A. Jalankan empat varian dengan persetujuan tujuan, penyedia, wilayah atau retensi tidak sesuai, satu perubahan per varian. Lihat jumlah penerimaan di stub.\n2. B. Pada tiket lain dengan semua izin fixture sesuai, jalankan pemrosesan yang sama dan periksa hanya daftar field/penanda yang diterima.\n3. C. Cocokkan log yang disamarkan. Periksa bahwa isian pribadi sintetis yang tidak diperlukan dan penanda rahasia palsu tidak muncul.",
+      "A: tiap varian menahan pengiriman. B: satu pengiriman berizin hanya berisi konteks minimal yang tersamarkan dan satu organisasi. C: kredensial palsu dan isi mentah tidak tercatat.\nBukti: matriks izin, hitungan stub dan daftar field aman; jangan lampirkan isi mentah.",
+      "NXAC-SEC-07-A\nNXAC-NFR-06-A\nNXAC-SEC-09-A"
+    ],
+    [
+      "UAT-P0B-07.01",
+      "AC-07.01",
+      "UAT + QA",
+      "Mengambil alih tiket baru",
+      "Peninjau + QA",
+      "Tiket masih New. Stub menahan hasil sampai peninjau memilih jalur manual.",
+      "1. Buka tiket saat hasil masih menunggu. Pilih jalur triase manual sebagai peninjau sah.\n2. Periksa perubahan ke Manual Triage sebelum stub diberikan hasil. Catat versi tiket dan status PIC.\n3. QA lepaskan hasil lama dan muat ulang tiket; bandingkan status, PIC serta catatan yang sah.",
+      "Triase manual dapat dimulai tanpa menunggu AI atau menetapkan PIC. Hasil lama tidak mengembalikan status ke Pending Review dan tidak menimpa pilihan peninjau.\nBukti: tampilan sebelum/sesudah dan urutan event dengan versi yang disamarkan.",
+      "NXAC-FR-05-B\nNXAC-NFR-02-A"
+    ],
+    [
+      "UAT-P0B-07.02",
+      "AC-07.02",
+      "UAT Bisnis",
+      "Beralih dari saran ke manual",
+      "Peninjau",
+      "Tiket Pending Review punya saran aktif. PIC belum terisi dan akun memiliki hak triase.",
+      "1. Buka kartu saran lalu pilih triase manual tanpa memilih PIC.\n2. Amati status yang tampil dan muat ulang tiket.\n3. Pastikan pengisian tujuan/PIC perlu keputusan tersendiri. Jangan mengonfirmasi penugasan pada kasus ini.",
+      "Status berubah ke Manual Triage. PIC tetap kosong dan saran sebelumnya bukan keputusan penugasan.\nBukti: tampilan setelah refresh.",
+      "NXAC-FR-05-B"
+    ],
+    [
+      "UAT-P0B-07.03",
+      "AC-07.03",
+      "UAT + QA",
+      "AI tidak tersedia",
+      "Peninjau + QA",
+      "Jalur inti sehat. Siapkan tiket New terpisah untuk AI nonaktif, melewati batas waktu yang disetujui untuk fixture, dan stub tidak merespons.",
+      "1. A. Jalankan kondisi AI nonaktif. Buka tiket setelah pemeriksaan kesiapan.\n2. B. Pada tiket berbeda, pilih fixture hasil yang melampaui batas waktu. Catat alasan aman.\n3. C. Ulangi dengan stub tidak merespons. Di setiap tiket, buka jalur manual dan pastikan dapat melanjutkan tanpa penugasan otomatis.",
+      "A, B, C: setiap tiket masuk Manual Triage, menampilkan alasan yang aman dan dapat diproses. Tidak ada saran yang usang atau PIC otomatis.\nBukti: catatan tiga varian dan tangkapan jalur manual.",
+      "NXAC-FR-05-B\nNXAC-NFR-02-A"
+    ],
+    [
+      "UAT-P0B-07.07",
+      "AC-07.07",
+      "UAT + QA",
+      "Aksesibilitas peninjauan saran AI",
+      "Peninjau + QA Aksesibilitas",
+      "Siapkan satu saran valid dan satu tiket manual. Catat versi peramban, pembaca layar, dan ukuran tampilan uji.",
+      "1. A. Gunakan keyboard saja untuk membuka saran, membaca alasan/aturan, memilih tindakan manusia, dan mengonfirmasi tindakan yang diizinkan.\n2. B. Dengan pembaca layar, ulangi membaca status, alasan, tombol tindakan dan pesan konflik pada fixture. Periksa fokus setelah dialog.\n3. C. Lakukan pembesaran pada konfigurasi uji yang disetujui. Selesaikan alur manual pada tiket kedua tanpa mouse; catat pemotongan atau hambatan.",
+      "A/B/C: saran AI, tindakan manusia, dan izin bisa dibedakan; label, fokus, error, dan tugas inti dapat diikuti. Kedua alur selesai tanpa hambatan aksesibilitas inti. Tidak mengklaim sertifikasi.\nBukti: daftar lingkungan dan catatan fokus/pembaca layar serta pembesaran.",
+      "NXAC-NFR-04-A\nNXAC-NFR-04-B"
+    ],
+    [
+      "UAT-P0B-08.01",
+      "AC-08.01",
+      "UAT + QA",
+      "Menerima rekomendasi",
+      "Peninjau + QA",
+      "Tiket Pending Review, saran dan panduan aktif, versi tiket terkini, serta PIC fixture masih aktif.",
+      "1. Buka tiket dan catat ID/versi, saran, tujuan, dan status belum assigned.\n2. Pilih PIC aktif, pertahankan pasangan saran, lalu terima dan konfirmasi sekali.\n3. QA cocokkan bukti transaksi dengan versi, aktor, tujuan, satu event dan audit terkait. Periksa tidak ada duplikasi dan waktu penugasan pertama hanya tercatat sekali.",
+      "Pada saat simpan, hak, versi, tujuan, dan PIC sah. Tiket menjadi Assigned sesuai pilihan. Keputusan, event, audit dan bukti transaksi merujuk pada satu perubahan yang tersimpan bersama.\nBukti: tampilan Assigned dan referensi transaksi/event/audit yang disamarkan.",
+      "NXAC-FR-06-A\nNXAC-SEC-08-A"
+    ],
+    [
+      "UAT-P0B-08.02",
+      "AC-08.02",
+      "UAT + QA",
+      "Mengoreksi tujuan",
+      "Peninjau + QA",
+      "Tiket Pending Review. Saran semula valid; pasangan alternatif dan PIC fixture juga sah.",
+      "1. Catat kategori/antrean saran sebelum perubahan.\n2. Pilih Koreksi, pilih pasangan alternatif dan PIC aktif, isi alasan sintetis, lalu konfirmasi sekali.\n3. Periksa tujuan akhir di tiket. QA cocokkan saran semula, nilai akhir dan alasan pada catatan keputusan.",
+      "Tiket Assigned sesuai pasangan alternatif yang sah. Saran semula tidak ditimpa; keputusan menyimpan tujuan akhir dan alasan koreksi.\nBukti: pasangan sebelum/sesudah dan referensi keputusan.",
+      "NXAC-FR-06-A"
+    ],
+    [
+      "UAT-P0B-08.03",
+      "AC-08.03",
+      "UAT Bisnis",
+      "Koreksi tanpa alasan",
+      "Peninjau",
+      "Tiket Pending Review. Pasangan alternatif dan PIC aktif tersedia; alasan belum diisi.",
+      "1. Pilih Koreksi dan ubah tujuan ke pasangan sah.\n2. Kosongkan alasan, pilih PIC aktif, kemudian coba konfirmasi.\n3. Periksa pesan dan muat ulang tiket.",
+      "Sistem meminta alasan yang dapat dibaca, status tetap Pending Review dan tidak ada PIC baru.\nBukti: pesan validasi dan status setelah refresh.",
+      "NXAC-FR-06-A"
+    ],
+    [
+      "UAT-P0B-08.04",
+      "AC-08.04",
+      "UAT + QA",
+      "PIC tidak lagi aktif",
+      "Peninjau + Admin uji + QA",
+      "Tiket Pending Review; PIC awalnya aktif. QA dapat menonaktifkan akun di fixture sebelum commit.",
+      "1. Pilih PIC saat ia masih tercatat aktif. Jangan konfirmasi.\n2. Sebagai admin uji, nonaktifkan PIC pada sesi kedua; QA konfirmasi keadaan baru sebelum peninjau menyimpan.\n3. Coba konfirmasi dari formulir lama. Periksa pilihan PIC dan bandingkan tiket/event/audit dengan kondisi awal.",
+      "Keputusan ditolak dan peninjau diminta memilih PIC yang masih berwenang. Tidak terbentuk assignment baru atau audit sukses untuk keputusan tersebut.\nBukti: urutan pemilihan, penonaktifan dan hasil penolakan.",
+      "NXAC-FR-06-A"
+    ],
+    [
+      "UAT-P0B-08.05",
+      "AC-08.05",
+      "UAT + QA",
+      "Menerima dengan tujuan berbeda",
+      "Peninjau + QA",
+      "Tiket Pending Review dan saran valid. Ada pasangan lain yang sah. Kontrol QA dapat memeriksa respons keputusan dari variasi form sah.",
+      "1. Catat pasangan saran dan keadaan tiket.\n2. Ganti tujuan kemudian coba tindakan Terima tanpa Koreksi. Jika UI mencegah aksi, catat UI dan verifikasi penjagaan server lewat fixture internal yang disetujui.\n3. Muat ulang tiket dan cocokkan keputusan/event/audit sebelum dan sesudah. Jangan menyimpan koreksi sah di kasus ini.",
+      "Tindakan Terima untuk tujuan lain ditolak. Tiket tetap Pending Review, tanpa penugasan, keputusan, event atau audit sukses baru. Koreksi dengan alasan ditunjukkan sebagai jalur yang semestinya.\nBukti: pesan kontrol dan perbandingan catatan yang disamarkan.",
+      "NXAC-FR-06-A"
+    ],
+    [
+      "UAT-P0B-09.01",
+      "AC-09.01",
+      "UAT Bisnis",
+      "Menolak saran",
+      "Peninjau",
+      "Tiket Pending Review punya saran yang tidak cocok. Akun memiliki hak untuk menolak.",
+      "1. Buka kartu saran, pilih Tolak, lalu isi alasan uji yang netral.\n2. Konfirmasi penolakan dan muat ulang tiket.\n3. Baca alasan yang tercatat dan cek PIC. Jangan lanjutkan penugasan pada kasus ini.",
+      "Tiket menjadi Manual Triage, alasan penolakan tercatat, dan PIC belum ditetapkan.\nBukti: status dan riwayat alasan.",
+      "NXAC-FR-06-B"
+    ],
+    [
+      "UAT-P0B-09.04",
+      "AC-09.04",
+      "UAT Bisnis",
+      "Menolak tanpa alasan",
+      "Peninjau",
+      "Tiket Pending Review; alasan penolakan belum diisi.",
+      "1. Buka kartu saran dan pilih Tolak.\n2. Biarkan alasan kosong dan coba konfirmasi.\n3. Catat pesan, muat ulang, lalu periksa status dan PIC.",
+      "Alasan diwajibkan dan pesan terlihat. Status tetap Pending Review, tanpa PIC baru.\nBukti: pesan dan status sebelum/sesudah.",
+      "NXAC-FR-06-B"
+    ],
+    [
+      "UAT-P0B-13.07",
+      "AC-13.07",
+      "QA Teknis",
+      "Batas operasi dan biaya AI",
+      "QA Kinerja + SRE",
+      "Profil beban, batas panggilan/biaya, tenggat hasil, lease, dan form laporan fixture disetujui. Jalur inti sehat. Tanpa approval, tandai Terblokir.",
+      "1. A. Jalankan beban sintetis memakai stub sesuai profil yang disetujui sampai batas operasi/biaya tercapai. Ukur p95, error, antrian dan penggunaan.\n2. B. Ulangi pada tiket terpisah dengan hasil yang melewati tenggat kerja. Periksa apakah hasil tidak digunakan.\n3. C. Ketika permintaan AI baru tertahan, proses satu tiket manual dan catat hasil. Bandingkan ukuran dengan batas yang benar-benar disetujui.",
+      "A: pemrosesan baru tertahan saat batas berlaku, dan pemakaian bisa ditelusuri. B: hasil terlambat tidak dipakai. C: manual tetap aman jika inti sehat. Laporan memuat p95, kesalahan, backlog dan penggunaan tanpa target angka rekaan.\nBukti: profil dan batas yang disahkan, hasil tiap varian serta jejak jalur manual.",
+      "NXAC-NFR-03-A\nNXAC-NFR-03-B\nNXAC-SEC-11-A"
+    ],
+    [
+      "UAT-P0B-13.08",
+      "AC-13.08",
+      "UAT + QA",
+      "Mencocokkan penggunaan AI dengan data sumber",
+      "Manajer/PO uji + QA Data",
+      "Dataset sintetis dengan hasil valid, keputusan peninjau, fallback, duplikasi percobaan ulang dan biaya stub yang sudah ditandai.",
+      "1. Siapkan kontrol jumlah dan biaya independen dari catatan event/usages fixture, satu kali untuk setiap pemakaian yang sah.\n2. Sebagai manajer uji yang berwenang, buka ringkasan pemakaian untuk periode/queue yang sama dan catat penyebutnya.\n3. QA cocokkan hitungan dan biaya dengan kontrol. Periksa bahwa retry tidak terhitung dua kali dan rincian privat tidak keluar dari scope agregat.",
+      "Jumlah penggunaan, biaya, fallback, dan keputusan pada agregat sama dengan event yang valid. Tidak ada hitung ganda dari retry atau pengungkapan rincian privat.\nBukti: perbandingan kontrol dan ringkasan yang disamarkan.",
+      "NXAC-FR-07-A\nNXAC-NFR-05-A"
+    ],
+    [
+      "UAT-P0B-14.10",
+      "AC-14.10",
+      "QA Teknis",
+      "Pulihkan tanpa mengaktifkan ulang AI",
+      "SRE + QA + Auditor uji",
+      "Snapshot sintetis saat AI aktif; setelah snapshot, izin dicabut dan satu record fixture dihapus. Lingkungan restore terisolasi, catatan pencabutan/penghapusan tersedia.",
+      "1. Pulihkan snapshot di lingkungan terisolasi dengan pemrosesan eksternal tetap ditahan.\n2. Rekonsiliasi generasi izin, ledger data terhapus dan status pekerjaan/provider stub dari sumber berwenang. Bandingkan hasil lama dan pending jobs.\n3. Periksa UI dengan role sah: status AI, saran lama dan record yang dihapus. Cocokkan jejak audit yang aman sebelum uji dibuka.",
+      "AI tetap nonaktif sampai persetujuan baru. Pekerjaan/hasil lama tidak muncul atau dipakai. Record yang sudah dihapus tidak muncul kembali. Bukti restore minimal dan disamarkan.\nBukti: snapshot fixture ID, generasi dan hasil rekonsiliasi, bukan isi backup.",
+      "NXAC-NFR-05-B\nNXAC-SEC-09-B\nNXAC-SEC-07-B"
+    ],
+    [
+      "UAT-P0B-17.01",
+      "AC-17.01",
+      "UAT + QA",
+      "Panduan berubah",
+      "Peninjau + Admin konfigurasi + QA",
+      "Tiket Pending Review punya saran versi panduan lama yang masih terlihat. Admin uji berwenang menerbitkan versi.",
+      "1. Buka dan catat saran serta versi panduan sebelum konfirmasi.\n2. Sebagai admin uji, terbitkan versi baru dari sesi lain. Kembali ke formulir lama lalu coba mengonfirmasi.\n3. Periksa pesan, muat ulang, dan lanjutkan ke triase manual tanpa menugaskan PIC. QA cocokkan versi dan jejak.",
+      "Saran lama ditolak dan tidak lagi dapat dipakai. Tidak ada PIC baru. Peninjau dapat beralih ke triase manual.\nBukti: versi sebelum/sesudah, penolakan dan tombol manual.",
+      "NXAC-FR-04-B"
+    ],
+    [
+      "UAT-P0B-17.02",
+      "AC-17.02",
+      "UAT + QA",
+      "Tujuan dinonaktifkan",
+      "Peninjau + Admin konfigurasi + QA",
+      "Tiket Pending Review dengan saran yang awalnya memakai tujuan aktif. Siapkan varian kategori nonaktif dan antrean nonaktif pada tiket berbeda.",
+      "1. A. Setelah saran tampil, nonaktifkan kategori pada fixture lalu coba menyetujuinya dari tampilan lama.\n2. B. Pada tiket terpisah, nonaktifkan antrean sebelum menyetujui saran lama. Periksa bahwa muka manual masih bisa dibuka.\n3. Bandingkan PIC/state/audit sukses dengan kondisi awal. Lihat bahwa hanya tujuan aktif yang dapat dipilih lewat manual.",
+      "A dan B: persetujuan terhadap tujuan yang dinonaktifkan ditolak; tak ada PIC/penugasan baru. Opsi manual tersedia untuk memilih pasangan yang masih sah.\nBukti: status katalog dan hasil masing-masing varian.",
+      "NXAC-FR-04-B"
+    ],
+    [
+      "UAT-P0B-17.03",
+      "AC-17.03",
+      "QA Teknis",
+      "Saran terlambat",
+      "QA",
+      "Tiket fixture memiliki pekerjaan AI yang ditahan. Siapkan satu varian manual takeover dan varian lain dengan versi tiket yang sudah berubah.",
+      "1. A. Ambil alih tiket pertama melalui jalur manual dan catat status/versi.\n2. B. Pada tiket kedua, ubah versi tiket dengan tindakan sah dan simpan kondisi terbaru.\n3. Lepaskan hasil lama di setiap fixture. Cocokkan status, PIC, saran aktif dan catatan terbaru sebelum/sesudah.",
+      "A dan B: hasil untuk versi lama diabaikan. Tidak ada perubahan terhadap status/penugasan/konteks yang lebih baru.\nBukti: log versi tertahan vs terbaru dan rekonsiliasi hasil.",
+      "NXAC-FR-05-B\nNXAC-SEC-07-A"
+    ],
+    [
+      "UAT-P0B-17.04",
+      "AC-17.04",
+      "QA Teknis",
+      "Versi model berubah saat proses berjalan",
+      "QA + Operator AI uji",
+      "Stub pekerjaan berjalan dengan versi model A. Siapkan model versi B sebagai konfigurasi uji yang berizin.",
+      "1. A. Tahan hasil model A. Ubah pengaturan ke versi B melalui role berwenang sebelum hasil A disimpan, lalu lepaskan hasil.\n2. B. Pada tiket lain yang menampilkan saran A sebelum perubahan, coba terapkan saran setelah versi aktif berubah.\n3. Cocokkan saran aktif, status, PIC, dan jalur manual pada A dan B.",
+      "A: hasil model lama tidak tersimpan sebagai saran aktif. B: saran A tidak bisa digunakan. Di kedua varian status akurat, manual tersedia, tanpa penugasan baru.\nBukti: pasangan versi model dan bukti akhir tiap varian.",
+      "NXAC-FR-05-B\nNXAC-SEC-07-A\nNXAC-NFR-06-A"
+    ],
+    [
+      "UAT-P0B-17.05",
+      "AC-17.05",
+      "QA Teknis",
+      "Pekerjaan melewati batas waktu pemrosesan",
+      "QA + SRE",
+      "Fixture jam basis data dapat dikendalikan; pekerjaan dimulai dengan lease, tiket, panduan, model dan izin sah.",
+      "1. A. Lepaskan hasil setelah tenggat lease server pada fixture. Catat waktu basis data dan keputusan finalisasi.\n2. B. Gunakan pekerjaan terpisah yang lease-nya masih berlaku. Ubah versi tiket atau panduan, satu varian per perubahan, sebelum hasil dilepas.\n3. C. Pada varian lain cabut izin sebelum finalisasi. Cocokkan saran aktif, status, penugasan dan catatan penahanan di setiap varian.",
+      "A: lease kedaluwarsa di waktu basis data menahan hasil. B/C: versi atau izin yang berubah menahan hasil meski lease belum habis. Tidak ada hasil aktif lama atau perubahan penugasan.\nBukti: waktu server/generasi/versi dan keputusan setiap varian, tanpa data sensitif.",
+      "NXAC-SEC-07-A\nNXAC-NFR-06-A"
+    ],
+    [
+      "UAT-P0B-19.01",
+      "AC-19.01",
+      "UAT + QA",
+      "Menghentikan AI",
+      "Operator AI uji + QA",
+      "AI aktif di Org A, hak kontrol operator dan alasan fixture valid. Ada pekerjaan baru untuk menguji setelah dihentikan.",
+      "1. Catat keadaan aktif dan generasi izin saat ini.\n2. Sebagai operator yang berhak, hentikan AI dengan alasan uji yang sesuai. Buat satu pekerjaan yang tadinya memenuhi syarat sesudah perubahan.\n3. QA cocokkan generasi dan catatan operator/alasan. Periksa penerimaan stub dan uji jalur manual pada tiket baru.",
+      "Generasi izin naik. Tidak ada pengiriman baru memakai izin lama. Audit mencatat operator, alasan dan generasi. Manual tetap tersedia jika inti sehat.\nBukti: metadata stop, catatan jumlah pengiriman dan status manual.",
+      "NXAC-SEC-07-B\nNXAC-SEC-11-A"
+    ],
+    [
+      "UAT-P0B-19.02",
+      "AC-19.02",
+      "QA Teknis",
+      "Hasil tiba setelah penghentian",
+      "QA + Operator AI uji",
+      "Stub telah menerima satu permintaan berizin sebelum stop. Respons ditahan sampai generasi lama dicabut.",
+      "1. Catat satu penerimaan sebelum stop dan generasi lamanya. Hentikan AI dengan operator uji.\n2. Lepaskan respons yang tertahan setelah stop. Jangan mengaktifkan ulang pemrosesan.\n3. Periksa kartu saran, status tiket, PIC, serta catatan finalisasi setelah refresh.",
+      "Respons yang sudah terlanjur diminta tidak menjadi saran aktif, tidak terlihat dan tidak dipakai untuk mengubah tiket. Tidak menganggap penghentian bisa menarik kembali permintaan yang sudah diterima penyedia.\nBukti: urutan penerimaan–stop–hasil dan kondisi tanpa efek.",
+      "NXAC-SEC-07-B"
+    ],
+    [
+      "UAT-P0B-19.03",
+      "AC-19.03",
+      "UAT + QA",
+      "Mengaktifkan kembali tanpa izin",
+      "Operator AI uji + QA",
+      "Org A dalam keadaan AI nonaktif. Tidak ada persetujuan baru dan operator memiliki hak mengajukan perubahan.",
+      "1. Periksa keadaan nonaktif dan belum adanya izin baru di fixture.\n2. Coba aktifkan kembali lewat jalur pengaturan operator yang berwenang.\n3. Muat ulang, bandingkan generasi dan status. QA periksa bahwa tiket baru tidak dikirim ke stub.",
+      "Pemrosesan tetap nonaktif sampai persetujuan dan pemeriksaan dipenuhi. Percobaan tidak membuka kembali pengiriman atau mengesahkan pekerjaan lama.\nBukti: pesan/keadaan nonaktif dan jumlah pengiriman stub.",
+      "NXAC-SEC-07-B\nNXAC-NFR-06-B"
+    ],
+    [
+      "UAT-P0B-19.04",
+      "AC-19.04",
+      "UAT + QA",
+      "Memulai kembali dengan persetujuan",
+      "Operator AI uji + QA",
+      "AI nonaktif dan persetujuan fixture baru berlaku serta telah diperiksa. Tersedia satu hasil generasi lama dan satu pekerjaan baru yang eligible.",
+      "1. Catat hasil/generasi lama dan ID persetujuan baru yang sah di fixture.\n2. Dengan operator berwenang, aktifkan memakai versi izin terbaru. Buat pekerjaan baru sesuai izin.\n3. QA bandingkan catatan operator, pengiriman baru, dan perlakuan pada hasil lama. Periksa bahwa hanya tiket baru yang eligible dapat diproses.",
+      "Perubahan dicatat dengan generasi terbaru. Hanya pekerjaan baru yang memenuhi syarat dapat diproses. Hasil lama tetap tidak berlaku dan tidak digunakan kembali.\nBukti: persetujuan dan audit tersaring, serta perbandingan generasi lama/baru.",
+      "NXAC-SEC-07-B\nNXAC-NFR-06-B"
+    ],
+    [
+      "UAT-P0B-19.05",
+      "AC-19.05",
+      "QA Teknis",
+      "Izin dicabut sebelum pengiriman",
+      "QA + Operator AI uji",
+      "Pekerjaan sudah berada di antrian tetapi belum mendapat otorisasi untuk dikirim. Worker fixture dapat ditahan pada langkah ini.",
+      "1. Buat pekerjaan dan buktikan stub belum menerima kiriman.\n2. Cabut izin lewat operator uji dan catat versi/generasi baru sebelum pekerja meminta persetujuan kirim.\n3. Lepaskan pekerjaan menuju pemeriksaan izin. Periksa jumlah pengiriman, alasan minimum yang dicatat dan jalur manual.",
+      "Pekerjaan tidak dikirim dengan izin lama. Penghentian tercatat dengan data minimum dan jalur triase manual tersedia.\nBukti: urutan antre–cabut–periksa dan jumlah kiriman yang disamarkan.",
+      "NXAC-SEC-07-B\nNXAC-NFR-06-A"
+    ],
+    [
+      "UAT-P0B-19.06",
+      "AC-19.06",
+      "QA Teknis",
+      "Evaluasi AI dengan data uji terpisah",
+      "QA AI + Penilai independen",
+      "Dataset uji sintetis atau berizin yang terpisah dari penyetelan, penilai berlabel buta hasil; versi dan batas evaluasi disetujui. Jika tidak tersedia, Terblokir.",
+      "1. A. Verifikasi split data uji dan bahwa label kategori/antrean dibuat tanpa melihat saran. Catat aturan adjudikasi dan versi.\n2. B. Gunakan fixture evaluasi terisolasi untuk mencatat ketepatan, cakupan, abstensi, kesalahan berdampak, latensi serta biaya per versi. Sertakan kasus tidak mendapat saran.\n3. C. Simulasikan versi yang melanggar batas yang disepakati dan cek penghentian/pemulihan versi di fixture. Pastikan izin dan bukti diperlukan sebelum versi dibuka.",
+      "A: penilaian independen dan split sah. B: metrik, penyebut, versi dan batas terdokumentasi; tanpa saran tetap masuk laporan. C: versi yang melanggar tetap ditahan hingga bukti dan izin terpenuhi.\nBukti: laporan metrik/versi serta status stop dan pemeriksaan pemulihan yang disamarkan.",
+      "NXAC-NFR-06-B\nNXAC-SEC-07-A\nNXAC-SEC-11-A"
+    ]
+  ],
+  "methods": [
+    "UAT Bisnis",
+    "UAT + QA",
+    "QA Teknis"
+  ],
+  "counts": [
+    5,
+    14,
+    13
+  ],
+  "refs": [
+    "NXAC-FR-04-B",
+    "NXAC-FR-05-A",
+    "NXAC-FR-05-B",
+    "NXAC-FR-06-A",
+    "NXAC-FR-06-B",
+    "NXAC-FR-07-A",
+    "NXAC-NFR-01-A",
+    "NXAC-NFR-02-A",
+    "NXAC-NFR-03-A",
+    "NXAC-NFR-03-B",
+    "NXAC-NFR-04-A",
+    "NXAC-NFR-04-B",
+    "NXAC-NFR-05-A",
+    "NXAC-NFR-05-B",
+    "NXAC-NFR-06-A",
+    "NXAC-NFR-06-B",
+    "NXAC-SEC-02-A",
+    "NXAC-SEC-02-B",
+    "NXAC-SEC-07-A",
+    "NXAC-SEC-07-B",
+    "NXAC-SEC-08-A",
+    "NXAC-SEC-09-A",
+    "NXAC-SEC-09-B",
+    "NXAC-SEC-11-A"
+  ],
+  "guide": {
+    "5": "Uji rekomendasi dan penugasan berbantuan AI pada staging atau lingkungan terisolasi. Sumber skenario: Acceptance Criteria berfase P0B pada NEXORA_BA_UserStory_AC_v0.2.xlsx (BA Approval: Draft).",
+    "17": [
+      "Akun dan organisasi",
+      "Gunakan organisasi sintetis A dan B serta akun uji sesuai peran. Pisahkan sesi dan gunakan penanda fixture yang tidak memuat data pribadi atau kredensial nyata."
+    ],
+    "18": [
+      "Tiket dan panduan",
+      "Siapkan tiket sintetis New, Pending Review, dan Manual Triage, dua versi panduan, tujuan/PIC aktif dan nonaktif, serta saran terpisah. Alur P0A hanya menjadi prasyarat, bukan kasus baru."
+    ],
+    "19": [
+      "Kebijakan dan fixture",
+      "Gunakan stub lokal dan fixture terisolasi tanpa traffic nyata. Siapkan consent, generasi, versi, lease, fallback, restore, profil beban/biaya yang disetujui dan data holdout sesuai kebutuhan. Jika belum ada approval atau fixture, isi Terblokir."
+    ],
+    "22": [
+      "UAT Bisnis",
+      "Penguji bisnis menjalankan alur antarmuka dan mencatat hasil yang terlihat."
+    ],
+    "23": [
+      "UAT + QA",
+      "Penguji bisnis menjalankan alur. QA memeriksa bukti tambahan yang disamarkan, seperti versi, status, audit, izin, respons, atau jejak transaksi."
+    ],
+    "24": [
+      "QA Teknis",
+      "QA atau tim teknis menjalankan fixture terisolasi dan menautkan bukti ringkas. Pengujian tenant, model, recovery, biaya dan risiko tidak memakai sistem atau data produksi."
+    ],
+    "25": [
+      "Urutan alur utama",
+      "Siapkan prasyarat P0A. Jalankan AC-06.01 → AC-08.01. Pakai tiket lain untuk AC-07.01/02/03 dan AC-09.01. Kasus QA memakai fixture tersendiri."
+    ],
+    "26": [
+      "Merekam hasil",
+      "Isi status, hasil aktual, bukti, penguji, tanggal, dan ID defect bila ada pada Hasil Uji. Untuk varian A/B/C, catat hasil dan bukti setiap subcek secara terpisah di baris yang sama."
+    ],
+    "27": [
+      "Keputusan status",
+      "Lulus hanya bila semua subcek cocok. Satu penyimpangan berarti Gagal. Gunakan Terblokir bila belum bisa menyelesaikan karena prasyarat, atau Tidak berlaku hanya jika kondisi di luar konfigurasi disetujui dan alasannya dicatat."
+    ],
+    "30": [
+      "Workbook BA",
+      "NEXORA_BA_UserStory_AC_v0.2.xlsx | Acceptance Criteria: 32 AC P0B; ID Kriteria PRD disalin dari BA."
+    ],
+    "31": [
+      "Acuan PRD/QA",
+      "NEXORA v0.2 | Dokumen 04 Master PRD, 14 Testing QA Strategy, 18 Product Release Strategy, dan appendix Requirements Traceability."
+    ]
+  },
+  "headers": [
+    "ID Kasus Uji",
+    "ID AC",
+    "Cara verifikasi",
+    "Skenario",
+    "Peran penguji",
+    "Prasyarat",
+    "Langkah uji",
+    "Expected result",
+    "ID Kriteria PRD"
+  ],
+  "resultHeaders": [
+    "ID Kasus Uji",
+    "ID AC",
+    "Cara verifikasi",
+    "Status",
+    "Hasil aktual",
+    "Bukti / referensi",
+    "ID defect",
+    "Penguji",
+    "Tanggal uji"
+  ],
+  "columns": {
+    "Panduan": {
+      "A": 2.77734375,
+      "B": 23,
+      "C": 16,
+      "D": 17,
+      "E": 18,
+      "F": 19,
+      "G": 22,
+      "H": 18
+    },
+    "Test Case P0A": {
+      "A": 2.77734375,
+      "B": 21,
+      "C": 13,
+      "D": 15,
+      "E": 26,
+      "F": 22,
+      "G": 38,
+      "H": 53,
+      "I": 44,
+      "J": 20
+    },
+    "Hasil Uji": {
+      "A": 2.77734375,
+      "B": 21,
+      "C": 13,
+      "D": 15,
+      "E": 17,
+      "F": 37,
+      "G": 28,
+      "H": 16,
+      "I": 19,
+      "J": 16
+    }
+  },
+  "inputRelative": "../../01a2837f-5f23-7920-a24d-f0b9442e6706/NEXORA_UAT_P0A_v0.2.xlsx"
+}

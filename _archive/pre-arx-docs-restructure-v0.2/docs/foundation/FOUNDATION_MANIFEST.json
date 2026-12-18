@@ -1,0 +1,218 @@
+{
+  "format": "NEXORA_FOUNDATION_PRE_G2/1",
+  "status": "technical_preparation_only",
+  "decisions": {
+    "stack": "unselected",
+    "repoShape": "unselected",
+    "database": "unselected",
+    "authentication": "unselected",
+    "deploy": "unselected"
+  },
+  "gates": {
+    "G2": "not_verified",
+    "G3": "not_run",
+    "businessWorkflow": "not_authorized"
+  },
+  "environment": {
+    "kind": "local Windows",
+    "gitRootDetected": false,
+    "applicationManifestDetected": false,
+    "observedToolsNotPinned": {
+      "node": "25.9.0",
+      "npm": "11.21.3",
+      "bun": "1.4.3",
+      "git": "2.53.0.windows.3",
+      "dockerCli": "29.9.2"
+    }
+  },
+  "localOnly": true,
+  "sourcePinsSha256": {
+    "docs/MASTER_PRD_FINAL.md": "9d46ef3d111304ffd2dabd9d033465faaddb921b0496452418535c238fd03c09",
+    "docs/final-for-po-review/01_PRODUCT_CONCEPT.md": "e93ff0d9f18792f95c1c92b4dea2118109093c7e09aa22806081b005fe0e09fc",
+    "docs/final-for-po-review/02_MARKET_COMPETITOR_ANALYSIS.md": "a8c7fc279fdd87a3154e1206281b3f6b2944a15ad44261757c3253b6761bcdc0",
+    "docs/final-for-po-review/03_BUSINESS_REQUIREMENTS.md": "4b880cc3896937191d093875a996f7c1883859c5f4e6d70f12acd2cecef2ab07",
+    "docs/final-for-po-review/04_MASTER_PRD.md": "9d46ef3d111304ffd2dabd9d033465faaddb921b0496452418535c238fd03c09",
+    "docs/final-for-po-review/05_USER_STORIES_ACCEPTANCE.md": "91ef8df68e61e1e395b5fb060c9d19016a4da17f822fba7e63569b01ffa00162",
+    "docs/final-for-po-review/06_USER_FLOW_INFORMATION_ARCHITECTURE.md": "5f95db992935526119465f4276ba5b0ff64bfbee19ca9035aa143e44b5aea1b1",
+    "docs/final-for-po-review/07_UI_UX_DESIGN_SPEC.md": "a89c1b3abc825a45e9138c8f8bb9d9024c3ce739a35419e4309f040cba1ffe22",
+    "docs/final-for-po-review/08_SYSTEM_ARCHITECTURE.md": "efa05e6a418c1f1a72cc5613a15f7778cbf86a0b225abb8b2ccedc3935615b78",
+    "docs/final-for-po-review/09_DATABASE_DESIGN_ERD.md": "f12dcec95ca22f58d75f2b93d2378a098dfd1edd1a498b489d3149b9862a737a",
+    "docs/final-for-po-review/10_API_SPECIFICATION.md": "8dc52a67f60daf578e0ade9ac08a54cb9ce1267e30d7e070f184bf005aee7bf3",
+    "docs/final-for-po-review/11_AI_ARCHITECTURE_GOVERNANCE.md": "54c5256e485d918f60292765cd9991cbb3fbbbd92848a956cbe36fe43b6fa527",
+    "docs/final-for-po-review/12_SECURITY_REQUIREMENTS.md": "975525c537143e86b0aa0f607226643e03d91a2e82ebe07a180f4359413c6cdd",
+    "docs/final-for-po-review/13_CODING_STANDARDS.md": "6d6243de670b91d9b16735a4b87cfb4e122e97a7ae7ff443cd370f6a59e3ed4d",
+    "docs/final-for-po-review/14_TESTING_QA_STRATEGY.md": "6884c95e4379f314e79e076dbadde5ab5eb160c4d9a8e2d1f62f66e4b6fe1be3",
+    "docs/final-for-po-review/15_DEVELOPMENT_ROADMAP_SPRINTS.md": "fa5ec529d9580757a2c3883fa96dab4502faa7c051420b4cf1694dd77eb61c65",
+    "docs/final-for-po-review/16_TASK_BREAKDOWN_BACKLOG.md": "eaa285523e20fdd0b4e2f1db47e76948df2855d62ffd7769632bccbc7398e7f0",
+    "docs/final-for-po-review/17_DEPLOYMENT_INFRASTRUCTURE.md": "e632397713d5f67381c61fcf7c9249809d64fe271e7e84244f72f644fe637838",
+    "docs/final-for-po-review/18_PRODUCT_RELEASE_STRATEGY.md": "592de64fa4d44d2d7d4e4902a46167acafc76b6ecb3a5a4fe62e213fbb1241bf",
+    "docs/final-for-po-review/README.md": "a7ed2e17238922130c03f80fa0219c5b604e40cd25aa301b84e03d7c68124bac",
+    "docs/final-for-po-review/REVISION_MAP.md": "92087bd7bb699be58f3f6bdae4612c5c14bec5c41c42e0d3b62b2329db7399c5",
+    "docs/final-for-po-review/appendices/REQUIREMENTS_TRACEABILITY.md": "d653cbe8e4acb07716437c1dc7aa93ce2e518bfe3beea38598f7b568ac9c58d2",
+    "docs/final-for-po-review/appendices/RISK_REGISTER.md": "63e758a3f2cefaff9eb64ae7bd760daba855b522b242783a30781d8cdc2293d3",
+    "docs/final-for-po-review/appendices/openapi-p0.yaml": "298e78f66b5c93a62764db97c178eb099280e8bcee6df963d1c0926d61da715c",
+    "docs/grooming/NEXORA_P0A_SPRINT_01_GROOMING.md": "2adcf8893ca15aceaa7dbac4fb2ce944f1003185c364b029f28087fec2612002",
+    "outputs/01a2837f-5f23-7920-a24d-f0b9442e6706/NEXORA_BA_UserStory_AC_v0.2.xlsx": "1b7f7b10780eabfe2f106e4ffab008097b394015a4caec7574d8148520d161ab",
+    "outputs/01a2837f-5f23-7920-a24d-f0b9442e6706/NEXORA_UAT_P0A_v0.2.xlsx": "a0d0be612274770021324b9b722baa5ecf65bcf8e511896614a398f1981ade0b"
+  },
+  "scopeGuards": {
+    "serverStarted": false,
+    "dependencyInstall": false,
+    "actualData": false,
+    "managedServices": false,
+    "executionOfWorkflow": false,
+    "appFilesWritten": false
+  },
+  "contract": {
+    "file": "docs/final-for-po-review/appendices/openapi-p0.yaml",
+    "version": "3.1.0",
+    "designStatus": "Final for PO review, not approved",
+    "serverPath": "/api/v1",
+    "localRefs": {
+      "uses": 200,
+      "distinct": 33
+    },
+    "operationCount": 19,
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/me",
+        "operationId": "getMe",
+        "phase": "P0A",
+        "status": "proposed; not implemented or tested"
+      },
+      {
+        "method": "GET",
+        "path": "/workspaces",
+        "operationId": "listWorkspaces",
+        "phase": "P0A",
+        "status": "proposed; not implemented or tested"
+      },
+      {
+        "method": "POST",
+        "path": "/invites/accept",
+        "operationId": "acceptInvite",
+        "phase": "P0A",
+        "status": "proposed; not implemented or tested"
+      },
+      {
+        "method": "POST",
+        "path": "/orgs/{orgId}/invites",
+        "operationId": "createInvite",
+        "phase": "P0A",
+        "status": "proposed; not implemented or tested"
+      },
+      {
+        "method": "PATCH",
+        "path": "/orgs/{orgId}/members/{memberId}",
+        "operationId": "changeMembership",
+        "phase": "P0A",
+        "status": "proposed; not implemented or tested"
+      },
+      {
+        "method": "GET",
+        "path": "/orgs/{orgId}/catalog",
+        "operationId": "getCatalog",
+        "phase": "P0A",
+        "status": "proposed; not implemented or tested"
+      },
+      {
+        "method": "POST",
+        "path": "/orgs/{orgId}/routing-guides",
+        "operationId": "publishGuide",
+        "phase": "P0A",
+        "status": "proposed; not implemented or tested"
+      },
+      {
+        "method": "GET",
+        "path": "/orgs/{orgId}/tickets",
+        "operationId": "listTickets",
+        "phase": "P0A",
+        "status": "proposed; not implemented or tested"
+      },
+      {
+        "method": "POST",
+        "path": "/orgs/{orgId}/tickets",
+        "operationId": "createTicket",
+        "phase": "P0A",
+        "status": "proposed; not implemented or tested"
+      },
+      {
+        "method": "GET",
+        "path": "/orgs/{orgId}/tickets/{ticketId}",
+        "operationId": "getTicket",
+        "phase": "P0A",
+        "status": "proposed; not implemented or tested"
+      },
+      {
+        "method": "GET",
+        "path": "/orgs/{orgId}/tickets/{ticketId}/events",
+        "operationId": "listTicketEvents",
+        "phase": "P0A",
+        "status": "proposed; not implemented or tested"
+      },
+      {
+        "method": "POST",
+        "path": "/orgs/{orgId}/tickets/{ticketId}/comments",
+        "operationId": "addTicketComment",
+        "phase": "P0A",
+        "status": "proposed; not implemented or tested"
+      },
+      {
+        "method": "POST",
+        "path": "/orgs/{orgId}/tickets/{ticketId}/transitions",
+        "operationId": "transitionTicket",
+        "phase": "P0A",
+        "status": "proposed; not implemented or tested"
+      },
+      {
+        "method": "POST",
+        "path": "/orgs/{orgId}/tickets/{ticketId}/decisions",
+        "operationId": "decideTicket",
+        "phase": "P0A+P0B",
+        "status": "proposed; not implemented or tested"
+      },
+      {
+        "method": "GET",
+        "path": "/orgs/{orgId}/tickets/{ticketId}/recommendation",
+        "operationId": "getRecommendation",
+        "phase": "P0B",
+        "status": "proposed; not implemented or tested"
+      },
+      {
+        "method": "PATCH",
+        "path": "/orgs/{orgId}/ai-settings",
+        "operationId": "updateAIProcessing",
+        "phase": "P0B",
+        "status": "proposed; not implemented or tested"
+      },
+      {
+        "method": "GET",
+        "path": "/orgs/{orgId}/reports/pilot",
+        "operationId": "getPilotReport",
+        "phase": "P0A+P0V",
+        "status": "proposed; not implemented or tested"
+      },
+      {
+        "method": "GET",
+        "path": "/orgs/{orgId}/audit-events",
+        "operationId": "listAuditEvents",
+        "phase": "P0A",
+        "status": "proposed; not implemented or tested"
+      },
+      {
+        "method": "GET",
+        "path": "/orgs/{orgId}/mutation-receipt",
+        "operationId": "getMutationReceipt",
+        "phase": "P0A",
+        "status": "proposed; not implemented or tested"
+      }
+    ]
+  },
+  "approvedAppRoutes": [],
+  "fixtures": {
+    "tenantScope": "two synthetic tenants only after approved smoke scope",
+    "data": "synthetic only",
+    "serviceCredentials": "none"
+  }
+}

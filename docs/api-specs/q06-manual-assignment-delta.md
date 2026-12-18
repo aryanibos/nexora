@@ -1,0 +1,10 @@
+# Q-06 | Delta usulan kontrak penugasan P0A
+
+> **Status:** semantik usulan untuk review FE/BE/Security; bukan implementasi atau perubahan schema OpenAPI yang dipin.
+
+- **Mulai triase:** [delta Q-01](q01-manual-triage-delta.md) tetap memakai `transitionTicket` untuk `New → Manual Triage` tanpa PIC. Izin tindakan ini tidak memberi izin penugasan.
+- **Tetapkan PIC:** gunakan operasi usulan yang sudah ada, `decideTicket` (POST `/orgs/{orgId}/tickets/{ticketId}/decisions`) dengan `decision: manual_assign`. Schema sumber sudah mensyaratkan `expected_version`, `category_id`, `queue_id`, `pic_membership_id`, `reason_code` dan header CSRF serta kunci idempotensi. Server menilai identitas dan izin dari konteks otorisasi serta tiket; ID dalam request bukan sumber hak akses.
+- **Commit:** hanya pada `Manual Triage`, untuk User aktif dengan izin penugasan pada antrean tiket, rute berkategori sah dan PIC aktif yang memenuhi syarat di antrean tersebut. Revalidasi dari data terkini saat commit. Respons sukses menandai status `Assigned` hanya bila assignment, keputusan, event, audit dan receipt tersimpan bersama.
+- **Ditolak atau tanpa kandidat sah:** status dan PIC tidak berubah, tidak ada keputusan/event/audit sukses atau receipt baru untuk penugasan itu. Ini termasuk izin triase saja, tiket lintas scope, kandidat di luar antrean, pencabutan izin sebelum commit, versi usang atau kandidat tidak lagi layak. Bila tidak ada pilihan yang layak, jangan membuat request dengan PIC kosong atau memakai `reassign` untuk memindahkan tiket. UI memberi arahan tinjauan Team Lead kepada pemirsa yang berwenang; tidak mengirim notifikasi atau menjalankan mutasi eskalasi.
+
+Pemetaan grant penyimpanan, kode penolakan dan copy perlu review Q-06/Q-08; ikuti pola respons aman yang ada dan jangan baru mengungkap objek/kandidat di luar scope. Tidak menambah operasi, response schema, write path, pelimpahan Team Lead, atau perubahan cabang P0B. [Keputusan Q-06](../decisions/2026-12-17-q06-p0a-manual-assignment.md) · [Tracker](./_index.md).

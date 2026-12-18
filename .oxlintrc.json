@@ -1,0 +1,11 @@
+{
+  "ignorePatterns": ["**/dist/**"],
+  "rules": {
+    "complexity": [
+      "warn",
+      {
+        "max": 10
+      }
+    ]
+  }
+}

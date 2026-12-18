@@ -4,6 +4,7 @@ import { readFile, realpath } from "node:fs/promises";
 import { isAbsolute, relative, resolve, sep } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import ts from "typescript";
 
 const root = await realpath(fileURLToPath(new URL("..", import.meta.url)));
 const baseline = await load("docs/technical-specs/FOUNDATION_MANIFEST.json");
@@ -131,20 +132,37 @@ test("resolves refs and preserves required mutation headers and path parameters"
   assert.equal(protectedWrites, 9);
 });
 
-test("locks dependency transport to npm with integrity and disables lifecycle scripts", async () => {
-  const lock = await load("package-lock.json");
-  const npmrc = await readFile(await projectFile(".npmrc"), "utf8");
-  assert.match(npmrc, /^ignore-scripts=true\r?$/m);
-  assert.match(npmrc, /^registry=https:\/\/registry\.npmjs\.org\/\r?$/m);
-  assert.equal(lock.lockfileVersion, 3);
-  for (const entry of Object.values(lock.packages)) {
-    if (entry.link) {
-      assert.ok(["apps/api", "apps/web"].includes(entry.resolved));
-    } else if (entry.resolved) {
-      const source = new URL(entry.resolved);
-      assert.equal(source.origin, "https://registry.npmjs.org");
-      assert.ok(!source.username && !source.password && !source.search && !source.hash);
-      assert.match(entry.integrity, /^sha512-[A-Za-z0-9+/=]+$/);
+test("locks Bun installs to registry packages with integrity and no lifecycle scripts", async () => {
+  const bunfig = await readFile(await projectFile("bunfig.toml"), "utf8");
+  const manifest = await load("package.json");
+  const source = await readFile(await projectFile("bun.lock"), "utf8");
+  const { config: lock, error } = ts.parseConfigFileTextToJson("bun.lock", source);
+
+  assert.equal(error, undefined);
+  assert.match(bunfig, /^env = false$/m);
+  assert.match(bunfig, /^ignoreScripts = true$/m);
+  assert.match(bunfig, /^registry = "https:\/\/registry\.npmjs\.org"$/m);
+  assert.deepEqual(manifest.trustedDependencies, []);
+  assert.equal(manifest.packageManager, "bun@1.4.3");
+  assert.equal(lock.lockfileVersion, 2);
+  assert.deepEqual(Object.keys(lock.workspaces).sort(), ["", ...manifest.workspaces].sort());
+  assert.ok(Object.keys(lock.packages).length > 0);
+
+  const links = new Set(["@nexora/api@workspace:apps/api", "@nexora/web@workspace:apps/web"]);
+  for (const [name, entry] of Object.entries(lock.packages)) {
+    const [id, resolution, , integrity] = entry;
+    if (links.has(id)) {
+      assert.deepEqual(entry, [id]);
+      links.delete(id);
+    } else {
+      assert.match(
+        id,
+        /^(?:@[a-z0-9._-]+\/)?[a-z0-9._-]+@\d+\.\d+\.\d+(?:[-+][a-z0-9.+-]+)?$/i,
+        name,
+      );
+      assert.equal(resolution, "", name);
+      assert.match(integrity, /^sha512-[A-Za-z0-9+/=]+$/, name);
     }
   }
+  assert.equal(links.size, 0);
 });

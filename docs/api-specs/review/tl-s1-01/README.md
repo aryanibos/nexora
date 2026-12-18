@@ -23,7 +23,7 @@ Dari root checkout, dengan Python dan modul `jsonschema` tersedia:
 
 ```sh
 python docs/api-specs/review/tl-s1-01/verify.py
-npm run check
+bun run check
 ```
 
 Cek schema mencakup 24 fixture: varian receipt harus eksklusif, field wajib tidak boleh hilang, field yang tidak diizinkan harus ditolak, batas karakter, serta error yang tidak mengirim nilai input. Script juga memeriksa pin berkas OpenAPI, referensi lokal, dan kompatibilitas schema/parameter bersama. Ini bukan bukti transaksi, isolasi, sesi, replay, atau UAT.

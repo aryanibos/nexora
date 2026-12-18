@@ -6,29 +6,13 @@ README ini untuk menjalankan **pondasi Sprint 0 lokal**. React/Vite menunjukkan 
 
 ## Jalankan di Windows
 
-Dari direktori NEXORA, gunakan **Node 24 LTS**. Toolchain yang diuji di TeamOs-PC: **Node 24.22.3 (Krypton)**, **npm 11.12.1**. Jika `node --version` sudah menunjukkan Node 24, langsung jalankan:
+Gunakan **Bun 1.4.3** untuk instalasi dan skrip, serta **Node 24 LTS** untuk runtime Fastify/Vite dan pengujian yang sudah ada. Dari direktori NEXORA:
 
 ```powershell
-npm.cmd ci --ignore-scripts --no-audit
-npm.cmd run dev
-```
-
-Di TeamOs-PC, Node yang dipasang secara sistem bisa berbeda. Untuk menjalankan versi LTS lokal yang sudah ada tanpa mengubah pengaturan sistem, gunakan blok ini dalam satu sesi PowerShell:
-
-```powershell
-$runtime = Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin'
-$npmCli = Join-Path $env:ProgramFiles 'nodejs\node_modules\npm\bin\npm-cli.js'
-$previousPath = $env:Path
-try {
-  $env:Path = "$runtime;$previousPath"
-  $node = Join-Path $runtime 'node.exe'
-  & $node --version
-  & $node $npmCli ci --ignore-scripts --no-audit
-  if ($LASTEXITCODE -ne 0) { throw 'npm ci gagal' }
-  & $node $npmCli run dev
-} finally {
-  $env:Path = $previousPath
-}
+bun --version
+node --version
+bun install --frozen-lockfile --ignore-scripts
+bun run dev
 ```
 
 Buka **http://127.0.0.1:4173** dari komputer ini. Fastify mengikat hanya **http://127.0.0.1:4174/health**. Vite hanya meneruskan path `/api/health` ke Fastify; endpoint bisnis tidak terpasang. Gunakan **Cek kembali** untuk memeriksa ulang proses API. Hentikan kedua proses milik launcher dengan **Ctrl+C**. Jika port bentrok, pilih dua port yang berbeda lewat `NEXORA_WEB_PORT` dan `NEXORA_API_PORT` pada sesi ini. Nilai `0` meminta port kosong dari OS; lihat alamat yang dicetak di terminal.
@@ -36,8 +20,8 @@ Buka **http://127.0.0.1:4173** dari komputer ini. Fastify mengikat hanya **http:
 ## Verifikasi
 
 ```powershell
-npm.cmd run check
-npm.cmd run test:e2e
+bun run check
+bun run test:e2e
 ```
 
 - `check`: typecheck, lint, unit test konfigurasi port, tes liveness Fastify, tes kontrak, format check dan build dua workspace.
@@ -57,4 +41,4 @@ npm.cmd run test:e2e
 
 [Batas selesai Sprint 0 dan bukti verifikasi](docs/task-breakdown/status.md). Hasil ini tidak berarti Sprint 1 atau gate produk sudah selesai.
 
-Tidak ada repo Git, branch, CI, atau deploy yang dibuat oleh scaffold ini.
+Scaffold ini tidak menyiapkan CI atau deployment.

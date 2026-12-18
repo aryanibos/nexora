@@ -31,7 +31,7 @@
 1. <!-- Command, synthetic fixture if any, expected result, and actual result. -->
 2.
 
-Local gate: `npm ci --ignore-scripts --no-audit && npm run check`. Where applicable, run `npm run test:e2e` with a supported local browser. List any blocked or unrun checks, and link exact-head CI when available.
+Local gate: `bun install --frozen-lockfile --ignore-scripts && bun run check`. Where applicable, run `bun run test:e2e` with a supported local browser. List any blocked or unrun checks, and link exact-head CI when available.
 
 | AC or requirement | Test / evidence | Command | Actual result |
 | --- | --- | --- | --- |

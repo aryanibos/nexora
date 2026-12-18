@@ -9,17 +9,17 @@
   ],
   "type": "module",
   "scripts": {
-    "dev": "npm run build --workspace @nexora/api && node tooling/dev.mjs",
-    "typecheck": "npm run typecheck --workspaces",
+    "dev": "bun run --no-env-file --filter @nexora/api build && node tooling/dev.mjs",
+    "typecheck": "bun run --no-env-file --filter @nexora/api typecheck && bun run --no-env-file --filter @nexora/web typecheck",
     "lint": "oxlint --deny correctness apps tooling",
     "format": "oxfmt apps tooling package.json .oxlintrc.json .oxfmtrc.json",
     "format:check": "oxfmt --check apps tooling package.json .oxlintrc.json .oxfmtrc.json",
-    "test": "node --test tooling/local-config.test.mjs && npm run test --workspace @nexora/api",
+    "test": "node --test tooling/local-config.test.mjs && bun run --no-env-file --filter @nexora/api test",
     "test:contracts": "node --test tooling/foundation-contract.test.mjs",
-    "build": "npm run build --workspaces",
-    "check:fast": "npm run typecheck && npm run lint && npm run test:contracts && npm run test",
-    "check": "npm run check:fast && npm run format:check && npm run build",
-    "test:e2e": "npm run build --workspace @nexora/api && node tooling/browser-smoke.mjs"
+    "build": "bun run --no-env-file --filter @nexora/api build && bun run --no-env-file --filter @nexora/web build",
+    "check:fast": "bun run typecheck && bun run lint && bun run test:contracts && bun run test",
+    "check": "bun run check:fast && bun run format:check && bun run build",
+    "test:e2e": "bun run --no-env-file --filter @nexora/api build && node tooling/browser-smoke.mjs"
   },
   "devDependencies": {
     "@types/node": "24.13.2",
@@ -29,8 +29,9 @@
     "typescript": "6.0.3"
   },
   "engines": {
-    "node": "24.x",
-    "npm": ">=11 <12"
+    "bun": "1.4.3",
+    "node": "24.x"
   },
-  "packageManager": "npm@11.12.1"
+  "packageManager": "bun@1.4.3",
+  "trustedDependencies": []
 }

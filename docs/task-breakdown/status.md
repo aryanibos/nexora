@@ -32,10 +32,6 @@ Acuan: [Roadmap 15](roadmap.md), [Backlog 16](backlog.md), [Release 18](../deplo
 
 ## Hasil eksekusi
 
-**Verifikasi pondasi lokal terbaru:** [install dari lockfile dan fresh build](../../outputs/sprint0-local-completion/frozen-install-final.log), [browser Edge dan cleanup](../../outputs/sprint0-local-completion/browser-smoke.log), [launcher standar dan post-check port/PID](../../outputs/sprint0-local-completion/launcher.log). Staging install dibersihkan; lockfile asli tetap `dc2a4f68746738d1031992a59cf6d580b46ffc9f20217d4e2f59a4f4bba6600f`. Install offline memakai cache npm yang sudah ada di mesin, bukan bukti bahwa mesin baru tanpa cache dapat memasang paket offline.
+**Toolchain Bun pada [PR #1](https://github.com/aryanibos/nexora/pull/1):** Bun 1.4.3 dan Node 24.24.0 di cloud. Frozen install, `bun run check` (19 tes) dan 24 fixture schema lulus. Launcher Bun memberi HTTP 200 pada web, proxy dan health; browser E2E pada build cloud ini belum diverifikasi. Hasil ini tidak mengubah status UAT atau gate.
 
-**Bukti pondasi sebelumnya:**
-
-- [Log npm run check](../../outputs/sprint0-tl-verification/check.log): exit 0, 4 tes statis dan 2 tes API lulus; typecheck, lint, format, dan build FE/BE lulus.
-- [Log npm run test:e2e](../../outputs/sprint0-tl-verification/e2e.log): exit 0, Edge 159.0.4402.55, viewport 390×844 tanpa overflow horizontal, keyboard retry dan UI offline/pulih terbukti, tanpa uncaught page error. Penolakan koneksi yang tercatat adalah bagian dari uji saat API milik test dihentikan.
-- Node 24.22.3 (Krypton). Tidak ada pemasangan ulang dependency, perubahan sistem, atau pengujian produk.
+**Bukti historis di TeamOs-PC (sebelum Bun):** frozen install npm dari cache lokal, fresh build, launcher loopback serta cleanup, dan smoke Edge 159.0.4402.55 di viewport 390×844 dilaporkan lulus. Smoke mencakup retry via keyboard, status API offline/pulih, dan empat respons invalid/redirect. Log asli tidak ikut dalam checkout GitHub ini; ringkasan historis bukan bukti pengujian ulang kandidat saat ini.

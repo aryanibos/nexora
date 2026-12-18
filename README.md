@@ -1,44 +1,55 @@
 # NEXORA
 
-Untuk produk, BA, QA, dan keputusan: **[Buka indeks dokumentasi](docs/README.md)**.
+NEXORA dirancang untuk menangani laporan internal: User mengirim laporan, peninjau memulai triase, PIC mengerjakan tiket, dan Team Lead memverifikasi hasil. Fokus P0A adalah **satu antrean privat dengan data sintetis**. Sistem ITSM yang sudah ada tetap menjadi sumber kebenaran untuk laporan operasional.
 
-README ini untuk menjalankan **pondasi Sprint 0 lokal**. React/Vite menunjukkan status koneksi ke Fastify. Belum ada login, tiket, database, integrasi, atau data pengguna.
+> **Status:** Fondasi lokal dapat dijalankan. Aplikasi saat ini hanya menampilkan status koneksi React/Vite ke Fastify. Login, penyimpanan tiket, database, dan pilot belum berjalan. Kandidat intake untuk `TL-S1-01` diuji terpisah dan belum terhubung ke API.
 
-## Jalankan di Windows
+[Dokumentasi](docs/README.md) · [Status pekerjaan](docs/task-breakdown/status.md) · [Master PRD](docs/business/prd.md)
 
-Gunakan **Bun 1.4.3** untuk instalasi dan skrip, serta **Node 24 LTS** untuk runtime Fastify/Vite dan pengujian yang sudah ada. Dari direktori NEXORA:
+## Setup development
 
-```powershell
-bun --version
-node --version
+Prasyarat: Git, **Bun 1.4.3** untuk instalasi dan skrip, serta **Node 24 LTS** untuk runtime dan pengujian.
+
+```sh
+git clone https://github.com/aryanibos/nexora.git
+cd nexora
+git switch --track origin/docs/tl-s1-01-intake-review
 bun install --frozen-lockfile --ignore-scripts
 bun run dev
 ```
 
-Buka **http://127.0.0.1:4173** dari komputer ini. Fastify mengikat hanya **http://127.0.0.1:4174/health**. Vite hanya meneruskan path `/api/health` ke Fastify; endpoint bisnis tidak terpasang. Gunakan **Cek kembali** untuk memeriksa ulang proses API. Hentikan kedua proses milik launcher dengan **Ctrl+C**. Jika port bentrok, pilih dua port yang berbeda lewat `NEXORA_WEB_PORT` dan `NEXORA_API_PORT` pada sesi ini. Nilai `0` meminta port kosong dari OS; lihat alamat yang dicetak di terminal.
+> Perintah Bun berlaku pada revisi yang sudah memiliki `bun.lock`. Contoh di atas menjalankan branch [PR #1](https://github.com/aryanibos/nexora/pull/1) yang masih draft. Pakai `dev` setelah migrasi Bun masuk ke branch tersebut.
+
+| Alamat lokal | Fungsi |
+| --- | --- |
+| [127.0.0.1:4173](http://127.0.0.1:4173/) | Web |
+| [127.0.0.1:4173/api/health](http://127.0.0.1:4173/api/health) | Proxy health dari web |
+| [127.0.0.1:4174/health](http://127.0.0.1:4174/health) | Fastify liveness |
+
+Tidak perlu database, akun, atau file `.env` untuk menjalankan fondasi. Jika port terpakai, set `NEXORA_WEB_PORT` dan `NEXORA_API_PORT` di sesi shell. Nilai `0` meminta port kosong dari OS; alamat aktual dicetak di terminal. Hentikan launcher dengan **Ctrl+C**. Lihat [konfigurasi lokal](docs/coding-standard/02-local-foundation.md).
 
 ## Verifikasi
 
-```powershell
-bun run check
-bun run test:e2e
-```
-
-- `check`: typecheck, lint, unit test konfigurasi port, tes liveness Fastify, tes kontrak, format check dan build dua workspace.
-- `test:contracts`: cek offline dokumen rancangan, 27 sidik jari sumber, kontrak dan integritas lockfile. Ia tidak menjalankan route produk atau mengganti UAT.
-- `test:e2e`: memakai Edge/Chrome yang sudah terpasang, tanpa unduh browser. Smoke membuka UI pada loopback, mengecek keyboard dan tampilan ponsel, menghentikan dan memulihkan API proses uji, menguji respons yang salah/redirect dengan fixture di browser, lalu menutup sumber daya miliknya. Jika browser berada di lokasi lain, set `NEXORA_BROWSER_EXECUTABLE` pada sesi ini.
-- Status “terhubung” mengukur liveness proses, bukan readiness database, otorisasi atau kelulusan UAT. Tidak ada token, profil browser utama atau layanan eksternal yang dibutuhkan.
-
-## Struktur kode
-
-| Lokasi | Tanggung jawab |
+| Perintah | Cakupan |
 | --- | --- |
-| `apps/web/` | Frontend: tampilan placeholder dan status koneksi. |
-| `apps/api/` | Backend: Fastify dan kontrak liveness lokal. |
-| `tooling/` | Runner development, pemeriksaan kontrak dan browser smoke terisolasi. |
+| `bun run check` | Typecheck, lint, format, tes konfigurasi/health/kontrak dan build FE/BE |
+| `bun run test:contracts` | Verifikasi baseline, operasi OpenAPI usulan dan integritas lockfile |
+| `bun run test:e2e` | Browser smoke via Edge/Chrome yang sudah tersedia; atur `NEXORA_BROWSER_EXECUTABLE` jika tidak terdeteksi |
 
-[Technical Specs](docs/technical-specs/_index.md) · [Standar kerja lokal](docs/coding-standard/02-local-foundation.md) · [ADR-0001](docs/decisions/2026-12-17-adr-0001-local-foundation-stack.md).
+Tes fondasi tidak menggantikan [UAT produk](docs/uat/README.md).
 
-[Batas selesai Sprint 0 dan bukti verifikasi](docs/task-breakdown/status.md). Hasil ini tidak berarti Sprint 1 atau gate produk sudah selesai.
+## Stack dan struktur
 
-Scaffold ini tidak menyiapkan CI atau deployment.
+| Lokasi | Teknologi dan isi aktual |
+| --- | --- |
+| [`apps/web/`](apps/web/) | React + Vite; shell dan indikator koneksi |
+| [`apps/api/`](apps/api/) | Fastify + TypeScript; liveness dan kandidat intake terisolasi |
+| [`tooling/`](tooling/) | Launcher, pemeriksaan kontrak, dan Playwright smoke |
+| [`docs/`](docs/README.md) | PRD, desain, API, backlog, QA, dan release gates |
+| [`review/`](review/EXECUTIVE_REVIEW.md) | Review independen; temuan tidak otomatis menjadi keputusan |
+
+PostgreSQL, OIDC, sesi server, dan undangan privat adalah [arah desain uji lokal](docs/decisions/2026-12-18-p0a-local-foundation-decisions.md), bukan komponen yang sudah terpasang.
+
+## Kontribusi
+
+Ambil satu kartu dari [Task Breakdown](docs/task-breakdown/_index.md). Gunakan satu branch dan satu PR ke `dev`; `main` khusus rilis. Ikuti [alur kerja](docs/development-guide/_index.md) dan [template PR](.github/pull_request_template.md). Jangan gunakan data nyata dalam test fixture atau bukti.

@@ -11,4 +11,4 @@
 - **Rencana `TL-S1-02`/`TL-S1-03` (tertahan):** [runbook verifikasi demo P0A](tl-s1-02-p0a-demo-runbook.md) dan [rencana bukti kontrol, pemulihan dan kapasitas](tl-s1-03-p0a-control-evidence-plan.md)
 - [Matriks AC → UAT → kartu](../qa/p0a-traceability.md)
 
-Setiap kartu memiliki satu jalur. Kartu wiring menggabungkan bukti, bukan kepemilikan FE/BE. Tidak ada Git atau komitmen sprint baru dari reorganisasi ini.
+Setiap kartu memiliki satu jalur. Kartu wiring menggabungkan bukti, bukan kepemilikan FE/BE. Lihat [alur kartu hingga PR](../development-guide/_index.md). Reorganisasi ini tidak mengubah komitmen sprint.

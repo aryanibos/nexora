@@ -8,6 +8,17 @@
 - Kunci identitas build/aplikasi, digest kontrak dan skema migrasi, fixture berversi, browser/viewport/AT bila dipakai, lingkungan lokal, dan reviewer. Tidak memakai akun kantor, data riil, layanan eksternal, atau catatan autentikasi mentah.
 - Gunakan satu antrean sintetis A. Workspace B hanya kontrol negatif. Siapkan Pelapor-A, peninjau triase-A, User penugasan-A, PIC-A, Team Lead-A, akun rangkap PIC/Lead-A dengan grant sah, dan peninjau-B. Pakai data fixture terpisah agar kasus fail tidak mencemari jalur positif.
 
+## Preflight sebelum menjadwalkan demo
+
+```sh
+node tooling/p0a-demo-preflight.mjs docs/qa/fixtures/tl-s1-02-blocked.json
+node --test tooling/p0a-demo-preflight.test.mjs
+```
+
+Fixture di atas sengaja **BLOCKED** (exit 1). Untuk handoff aktual, gunakan salinan manifest dengan empat digest SHA-256 huruf kecil: build, kontrak, migrasi, dan fixture. Ketiga catatan prasyarat berisi `reference` nonrahasia, `state` dan `sha256`: G2 berstatus `approved` untuk digest kontrak, izin demo berstatus `approved` untuk digest build, dan FE-S1-08 berstatus `done` untuk build yang sama. Jangan masukkan nama pengguna, token, payload laporan, atau URL privat. Jika tidak ada migrasi karena build fitur belum ada, catat sebagai tertahan, bukan digest pengganti.
+
+`REFERENCES_PRESENT_REQUIRES_MANUAL_VERIFICATION` (exit 0) berarti rujukan lengkap secara struktur, bukan tanda tangan autentik, verifikasi artefak, atau persetujuan untuk menjalankan demo. QA/TL tetap mencocokkan setiap referensi ke sumber yang sah dan mengecek lingkungan serta kesiapan build. **Jangan jalankan demo dari hasil alat ini saja.** Lihat [rencana bukti Security/QA](../qa/p0a-intake-security-qa-evidence.md).
+
 ## Jalur uji yang harus dibuktikan
 
 | Urutan | Jalankan pada build yang diotorisasi | Hasil yang harus diamati | Acuan |

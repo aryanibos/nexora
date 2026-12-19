@@ -2,6 +2,7 @@ import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { checkLocalHealth, type LocalHealthResult } from "./local-health";
 import "./styles.css";
+import { P0a } from "./p0a";
 
 type Health = "checking" | LocalHealthResult;
 
@@ -65,7 +66,5 @@ function Foundation() {
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing root element.");
 createRoot(root).render(
-  <StrictMode>
-    <Foundation />
-  </StrictMode>,
+  <StrictMode>{window.location.pathname === "/p0a" ? <P0a /> : <Foundation />}</StrictMode>,
 );

@@ -2,6 +2,8 @@
 
 > **Status:** Rencana uji produk terpisah dari bukti pondasi.
 
+- [Handoff BA/QA P0A](p0a-ba-qa-alignment.md): usulan triase, penugasan, verifikasi dan Return yang dipilih John untuk review, bukan AC resmi.
+- [Matriks bukti Security/QA intake](p0a-intake-security-qa-evidence.md): 12 skenario kandidat, aturan keputusan hasil transaksi, dan batas G2.
 - [Strategi QA](strategy.md): jenis bukti, pemeriksaan tenant sintetis dan evaluasi.
 - [RTM](requirements-traceability.md): requirement/story/test/task. [Matriks P0A](p0a-traceability.md): 89 AC dari BA ke UAT dan kartu.
 - [PROPOSED-AC-P0A-Q01](../business/proposed-acceptance-criteria/p0a-manual-triage.md): skenario kandidat untuk intake `New` → petugas mulai triase, PIC tetap kosong dan denial tanpa efek. Menunggu review BA/QA; bukan kasus ke-90.

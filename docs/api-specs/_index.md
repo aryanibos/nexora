@@ -9,6 +9,7 @@
 - [OpenAPI 3.1](openapi-p0.yaml) byte-identik dengan usulan awal. [TSD](../technical-specs/_index.md) dan [RTM](../qa/requirements-traceability.md) menyimpan batas serta jejak.
 
 | Method | Path relative to /api/v1 | Operation ID | Phase | Role and behavior |
+| --- | --- | --- | --- | --- |
 | GET | /me | getMe | P0A | Session user; Identitas minimal dan status sesi tanpa role palsu dari client. |
 | GET | /workspaces | listWorkspaces | P0A | Session user; Keanggotaan aktif, pagination bounded bila perlu. |
 | POST | /invites/accept | acceptInvite | P0A | Akun IdP verified yang dituju; Token sekali pakai dalam body, no email enumeration, scope server-derived. |

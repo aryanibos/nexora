@@ -8,4 +8,4 @@
 | apps/api/ | BE | Fastify dan liveness lokal. |
 | tooling/ | Tech Lead/QA | Launcher, kontrak statis, dan smoke test browser. |
 
-Dua npm workspace dalam satu direktori lokal. Tidak ada Git, remote, CI atau deploy yang dipilih oleh layout ini. [Modul rancangan](05-module-definitions.md) terpisah dari implementasi lokal.
+Dua workspace dikelola Bun pada revisi dengan `bun.lock`. Repositori memakai `dev` untuk integrasi dan `main` untuk rilis; layout tidak menentukan hosting produk atau deployment. [Modul rancangan](05-module-definitions.md) terpisah dari implementasi lokal.

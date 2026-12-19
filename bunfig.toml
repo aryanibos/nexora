@@ -1,0 +1,6 @@
+env = false
+
+[install]
+registry = "https://registry.npmjs.org"
+ignoreScripts = true
+exact = true

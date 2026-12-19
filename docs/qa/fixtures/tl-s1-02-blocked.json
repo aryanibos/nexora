@@ -1,0 +1,13 @@
+{
+  "environment": "synthetic-local",
+  "scope": "one-queue-plus-negative-control",
+  "build": null,
+  "contract": null,
+  "migration": null,
+  "fixture": null,
+  "records": {
+    "g2": null,
+    "demoPermission": null,
+    "feS108": null
+  }
+}

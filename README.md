@@ -13,12 +13,10 @@ Prasyarat: Git, **Bun 1.4.3** untuk instalasi dan skrip, serta **Node 24 LTS** u
 ```sh
 git clone https://github.com/aryanibos/nexora.git
 cd nexora
-git switch --track origin/docs/tl-s1-01-intake-review
+git switch dev
 bun install --frozen-lockfile --ignore-scripts
 bun run dev
 ```
-
-> Perintah Bun berlaku pada revisi yang sudah memiliki `bun.lock`. Contoh di atas menjalankan branch [PR #1](https://github.com/aryanibos/nexora/pull/1) yang masih draft. Pakai `dev` setelah migrasi Bun masuk ke branch tersebut.
 
 | Alamat lokal | Fungsi |
 | --- | --- |

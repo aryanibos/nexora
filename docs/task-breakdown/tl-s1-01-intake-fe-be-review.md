@@ -21,6 +21,10 @@
 | W-02 | **Expiry dan bukti tidak commit belum punya aturan final.** POST kandidat memberi 409 untuk intent retired, sementara kedua dokumen API sudah menyediakan 410 generik. GET 404 dapat berarti tidak terlihat, bukan bukti tidak commit. | BE + Security/Data + QA: tentukan pemetaan status/kode tanpa mengungkap keberadaan objek; tentukan bukti sah untuk Team Lead dan perilaku setelah purge tanpa naikkan retensi 7 hari. Jika bukti tidak cukup, status tetap belum terkonfirmasi dan tidak membuka pengiriman pengganti. |
 | W-03 | **Kandidat domain bukan payload HTTP.** Domain mengembalikan notice internal; preview membutuhkan `error.code/message/request_id` dan respons bertipe. Belum ada adapter/wiring yang membuktikan bentuk atau izin. | FE/BE + Security/QA: contoh request/response dan tes adapter untuk 201/200, 400 per kolom, sesi habis, hak dicabut, 404 seragam, 409, expiry, 503, dan respons hilang setelah commit. Uji respons rusak, receipt tidak cocok, akun berbeda, dan tidak ada POST ulang. |
 
+## Handoff bukti Security/QA
+
+[Matriks 12 skenario usulan](../qa/p0a-intake-security-qa-evidence.md) memetakan W-01–W-03 ke bukti transaksi, scope, retensi, dan kriteria penghentian. Belum ditandatangani atau dijalankan.
+
 ## Pemeriksaan yang benar-benar dijalankan
 
 9 pemeriksaan statis pada [OpenAPI dasar](../api-specs/openapi-p0.yaml), [preview](../api-specs/review/tl-s1-01/intake-preview.openapi.json), dan [domain kandidat](../../apps/api/src/intake-candidate.ts): jumlah operasi 19/2; set status kedua endpoint; bentuk receipt create; schema bersama Error dan MutationReceipt; eksklusivitas dua varian lookup dan 400; batas input preview; serta konfirmasi sumber gap status expiry dan jam/registrasi. Pemeriksaan ini bukan eksekusi runtime, CI, atau UAT.

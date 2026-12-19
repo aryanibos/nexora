@@ -77,12 +77,12 @@ Pelapor membuat laporan dari teks sintetis dan mendapat receipt. Peninjau yang b
 
 | INVEST | Status | Alasan |
 | --- | --- | --- |
-| Independent | WARN | Inti tidak perlu AI/Telegram dan SoR sintetis sudah dipilih. Cakupan akses dan kontrak lintas FE/BE belum dikunci (Q-06/Q-08). |
-| Negotiable | WARN | Pemicu manual, verifikasi diri berizin dan dua cabang Return Q-09 sudah dipilih untuk desain uji. Semantik kontrak belum final. |
+| Independent | WARN | Inti tidak perlu AI/Telegram dan SoR sintetis sudah dipilih. Kontrak desain intake sudah tersedia; review lintas fungsi dan matriks akses lengkap masih terbuka (Q-06/Q-08). |
+| Negotiable | WARN | Pemicu manual, verifikasi diri berizin dan dua cabang Return Q-09 sudah dipilih untuk desain uji. Kontrak intake tersedia; pemetaan FE/BE untuk state dan izin di luar intake masih perlu review. |
 | Valuable | PASS | Demo berbasis hasil yang dapat diamati, tanpa ketergantungan AI; target bisnis/pilot bukan klaim sprint. |
-| Estimable | FAIL | Batas data/receipt dan pemilik/kapasitas belum disepakati (Q-04/Q-05/Q-10). |
-| Small | WARN | Irisan vertikal telah dipisah dari kelengkapan G3; kapasitas dan garis potong perlu persetujuan (Q-11/Q-12). |
-| Testable | WARN | 89 referensi UAT siap dilacak. Tambahan skenario triase, penugasan, verifikasi, Return dan receipt masih usulan BA/QA; rincian status/role menunggu sisa Q-06, Q-08 dan Q-13/Q-14. |
+| Estimable | FAIL | Jendela receipt dan batas input intake tercatat. Mekanisme retensi, bukti teks PIC serta pemilik/kapasitas masih terbuka (Q-04/Q-05/Q-10). |
+| Small | WARN | Irisan vertikal telah dipisah dari kelengkapan G3; garis potong demo sudah dicatat (Q-11/Q-12), sementara kapasitas belum disetujui (Q-10). |
+| Testable | WARN | 89 referensi UAT siap dilacak. Tambahan skenario triase, penugasan, verifikasi, Return dan receipt masih usulan BA/QA; rincian status/role menunggu sisa Q-06 dan Q-13/Q-14. |
 
 **Ready untuk menarik kartu:**
 

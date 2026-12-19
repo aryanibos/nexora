@@ -20,13 +20,22 @@ ID berikut berasal dari [rencana Sprint 0](../decisions/sprint-0-open-gates.md);
 
 | ID sesuai [grooming P0A](../decisions/2026-12-17-grooming-p0a.md) | Status | Prasyarat nyata yang masih kurang |
 | --- | --- | --- |
-| TL-S1-01 · Sahkan batas irisan dan kontrak kerja | **Dalam review** | [Paket review kontrak kerja P0A](tl-s1-01-p0a-review.md) dan [delta kontrak intake usulan](tl-s1-01-p0a-intake-contract-delta.md). Keputusan intake (perilaku, matriks respons, label ID tiket = `ticket_id`) sudah didokumentasikan; menunggu review FE/BE, penyelarasan BA/PO, akses Security, bukti QA dan persetujuan G2. Kaitan `NX-001/002/003`; belum membuka implementasi. |
-| TL-S1-02 · Verifikasi demo P0A dengan bukti outcome dan denial | **Tertahan** | Menunggu `FE-S1-08` dan build alur bisnis sebenarnya. Smoke foundation bukan bukti `AC-14.03`, dua tenant produk, race, revoke, atau rollback bisnis. [Runbook demo dan lembar bukti](tl-s1-02-p0a-demo-runbook.md) tersedia; belum dijalankan. |
-| TL-S1-03 · Siapkan dan tinjau bukti kontrol, pemulihan dan kapasitas | **Tertahan** | Menunggu `TL-S1-02` dan `FE-S1-09` hingga `FE-S1-13`. Security/Privacy/SRE perlu menyetujui batas load, retensi, RTO/RPO dan rencana restore; `AC-13.06`, `AC-14.06`–`AC-14.09`, `AC-18.05` dan `AC-18.06` belum diuji. [Rencana bukti kontrol](tl-s1-03-p0a-control-evidence-plan.md) tersedia; belum dijalankan. |
+| TL-S1-01 · Sahkan batas irisan dan kontrak kerja | **Kontrak intake merge; kartu masih dalam review** | [PR #4](https://github.com/aryanibos/nexora/pull/4), `a629794`, memasukkan [kontrak aktif](../api-specs/intake-p0a.md). Bentuk receipt, kode error dan aturan 24 jam bukan lagi pertanyaan desain intake. Lihat daftar bukti G2 di bawah untuk sisa review. |
+| TL-S1-02 · Verifikasi demo P0A dengan bukti outcome dan denial | **Persiapan siap; demo tertahan** | [Runbook dan preflight](tl-s1-02-p0a-demo-runbook.md) siap. Demo perlu rekam G2 yang mengikat versi kontrak, izin demo sintetis, dan `FE-S1-08` pada build yang sama. Smoke foundation tidak membuktikan `AC-14.03`. |
+| TL-S1-03 · Siapkan dan tinjau bukti kontrol, pemulihan dan kapasitas | **Persiapan siap; pengukuran tertahan** | [Rencana](tl-s1-03-p0a-control-evidence-plan.md) dan [lembar bukti](../qa/p0a-control-evidence-worksheet.md) siap. Menunggu bukti `TL-S1-02`, `FE-S1-09` hingga `FE-S1-13`, serta ambang load, retensi, RTO/RPO dan rencana restore dari fungsi terkait. `AC-13.06`, `AC-14.06`–`AC-14.09`, `AC-18.05` dan `AC-18.06` belum diuji. |
 
 **Keputusan desain baru untuk uji lokal:** [rekap 18 Desember 2026](../decisions/2026-12-18-p0a-local-foundation-decisions.md), [perilaku intake dan receipt](../decisions/2026-12-18-p0a-intake-behavior-draft.md), dan [matriks respons intake](../decisions/2026-12-18-p0a-intake-response-matrix.md). PostgreSQL dan OIDC lokal, sesi di server, undangan privat, receipt 24 jam dan retensi sintetis 7 hari dipilih; belum diimplementasikan.
 
-**Yang masih menahan Sprint 1:** review FE/BE atas delta kontrak intake (bentuk JSON final varian receipt GET, `field_errors`, prioritas 401/403/404, semantik replay, awal jendela 24 jam), penyelarasan BA/PO atas label ID tiket dan batas karakter, review Security/Data atas matriks grant dan pemulihan receipt, persetujuan G2, serta pemilihan produk OIDC lokal, umur sesi, skema/migrasi PostgreSQL dan mekanisme retensi 7 hari. Hosting Git, database dan IdP produksi, serta deployment belum disetujui. Rincian: [register pertanyaan terbuka](../decisions/open-questions.md).
+### Bukti untuk menutup G2
+
+| Pemilik fungsi | Yang harus ada | Status |
+| --- | --- | --- |
+| PO/Ops | Prioritas, satu antrean sintetis dan batas sumber status: ITSM tetap otoritatif untuk tiket nyata. | [Pilihan produk tercatat](../decisions/2026-12-19-p0a-demo-scope-and-input.md); bukan persetujuan G2 lintas fungsi. |
+| Tech / FE / BE | Review kontrak aktif terhadap role, state, data dan ADR; ikat hasil review ke revisi yang tepat. | Kontrak intake merge; review ruang lingkup G2 belum lengkap. Kandidat offline lama bukan implementasi kontrak. |
+| Security / Data | Matriks izin dan isolasi workspace, pencabutan hak, desain penyimpanan/purge dan cara membuktikan noncommit. | Belum disahkan; bukti runtime tidak diklaim. |
+| QA / Tech Lead | Pemetaan skenario positif, denial, recovery dan rollback; kriteria stop serta pemilik bukti. | [Matriks uji tersedia](../qa/p0a-intake-security-qa-evidence.md); persetujuan atas rencana belum tercatat. |
+
+Pakai [aturan G2](../deployment-plan/02-release-gates-rollback.md) dan [register pertanyaan terbuka](../decisions/open-questions.md) untuk memeriksa sisa bukti, bukan mengulang pilihan intake. Demo, pengukuran kontrol dan UAT merupakan tahap berbeda.
 
 Acuan: [Roadmap 15](roadmap.md), [Backlog 16](backlog.md), [Release 18](../deployment-plan/02-release-gates-rollback.md). BA tetap Draft dan 89 UAT P0A tetap **Belum diuji**.
 

@@ -19,7 +19,7 @@
 - **Request:** POST /orgs/{orgId}/tickets. Parameter/header: orgId, Idempotency-Key, X-CSRF-Token.
 - **Akses:** Reporter active grant.
 - **Fase:** P0A.
-- **Perilaku:** 201 receipt awal tetap New setelah commit durable. Status terkini dibaca melalui GET; intake sendiri tidak memulai triase P0A atau menetapkan PIC.
+- **Perilaku:** Ikuti [kontrak intake](intake-p0a.md): simpan atau replay sah menghasilkan 201 dengan receipt asli sesudah commit durabel. Status terkini dibaca melalui GET; intake sendiri tidak memulai triase P0A atau menetapkan PIC.
 - **Status response dalam rancangan:** 201, 400, 401, 403, 404, 409, 410, 422, 429, 503. Bukan hasil runtime.
 
 ## 3. getTicket

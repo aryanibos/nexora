@@ -1,5 +1,7 @@
 # TL-S1-01 | Paket review kontrak kerja P0A
 
+**Pembaruan TL-S1-01:** [kontrak intake terbaru](../api-specs/intake-p0a.md) menetapkan pilihan teknis W-01–03 pada OpenAPI aktif. Catatan review di bawah bersifat historis. Bukti adapter/runtime dan keputusan G2 tetap terpisah.
+
 **18 Desember 2026 · Status kartu: Dalam review, belum ditutup.** Paket ini menyiapkan review Tech Lead, FE, BE, BA/PO, Security dan QA. Pilihan John untuk desain uji lokal tercatat; tidak ada tanda tangan reviewer, persetujuan G2, atau izin implementasi. Sumber kartu: [Sprint 1](sprint-1.md), [grooming P0A](../decisions/2026-12-17-grooming-p0a.md), dan [status bukti](status.md). Kaitan: `NX-001`, `NX-002`, `NX-003`; tidak ada ID AC baru.
 
 ## 1. Batas irisan yang direview

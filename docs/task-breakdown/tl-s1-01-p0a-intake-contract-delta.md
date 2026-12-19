@@ -23,6 +23,10 @@ Review read-only selesai melalui Codex native dengan **GPT-6.3 Astra, Ultra**, e
 
 **Preview cloud untuk review FE/BE:** [kontrak dua operasi dan verifikasinya](../api-specs/review/tl-s1-01/README.md) memperlihatkan kandidat receipt GET dan 400 khusus intake tanpa mengubah OpenAPI dasar. Penyelarasan schema dengan keputusan baru, bukti runtime, dan persetujuan G2 tetap terbuka.
 
+## Handoff FE/BE
+
+[Review bentuk respons dan tiga penahan sebelum wiring](tl-s1-01-intake-fe-be-review.md) menerjemahkan keputusan produk tanpa mengubah OpenAPI dasar maupun preview.
+
 ## Checklist review kontrak
 
 - [ ] FE/BE membandingkan contoh sukses, validasi, sesi habis, scope berubah, 404 belum terkonfirmasi, dan konflik kunci.

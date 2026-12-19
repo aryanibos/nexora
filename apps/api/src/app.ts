@@ -1,8 +1,9 @@
 import Fastify from "fastify";
+import { wireP0a, type P0aOptions } from "./p0a-http.js";
 
 const health = { status: "ok", scope: "local-foundation" } as const;
 
-export function createApp() {
+export function createApp(options?: P0aOptions) {
   const app = Fastify({ logger: false, trustProxy: false });
 
   app.get(
@@ -25,5 +26,6 @@ export function createApp() {
     (_, reply) => reply.header("Cache-Control", "no-store").send(health),
   );
 
+  if (options) wireP0a(app, options);
   return app;
 }

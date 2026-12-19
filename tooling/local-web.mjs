@@ -3,7 +3,7 @@ import { createServer } from "vite";
 
 const webRoot = fileURLToPath(new URL("../apps/web", import.meta.url));
 
-export async function createLocalWeb(apiOrigin, port) {
+export async function createLocalWeb(apiOrigin, port, { p0a = false } = {}) {
   const url = new URL(apiOrigin);
   if (
     url.protocol !== "http:" ||
@@ -25,6 +25,7 @@ export async function createLocalWeb(apiOrigin, port) {
       port,
       strictPort: true,
       proxy: {
+        ...(p0a ? { "^/api/v1(?:/|$)": { target: url.origin } } : {}),
         "^/api/health$": {
           target: url.origin,
           rewrite: () => "/health",

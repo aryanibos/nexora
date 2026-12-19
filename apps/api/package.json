@@ -9,6 +9,7 @@
     "test": "bun run --no-env-file build && node --test dist/health.test.js dist/intake-candidate.test.js"
   },
   "dependencies": {
-    "fastify": "5.12.10"
+    "fastify": "5.12.10",
+    "postgres": "3.4.10"
   }
 }

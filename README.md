@@ -51,3 +51,30 @@ PostgreSQL, OIDC, sesi server, dan undangan privat adalah [arah desain uji lokal
 ## Kontribusi
 
 Ambil satu kartu dari [Task Breakdown](docs/task-breakdown/_index.md). Gunakan satu branch dan satu PR ke `dev`; `main` khusus rilis. Ikuti [alur kerja](docs/development-guide/_index.md) dan [template PR](.github/pull_request_template.md). Jangan gunakan data nyata dalam test fixture atau bukti.
+
+## Kandidat P0A sintetis (opsional)
+
+`bun run dev` tetap menjalankan pondasi tanpa API bisnis. Untuk menguji jalur kandidat,
+siapkan Node 24, Bun sesuai lockfile, serta PostgreSQL lokal (`initdb` dan `pg_ctl`).
+Jika binary bukan di PATH, atur `NEXORA_PG_BIN`; gunakan `NEXORA_PG_SHARE` hanya jika
+distribusi PostgreSQL membutuhkan path share eksplisit. Jalankan:
+
+```sh
+bun install --frozen-lockfile --ignore-scripts
+bun run dev:p0a
+```
+
+Buka `http://127.0.0.1:4173/p0a` dan pilih **Masuk dengan OIDC lokal**. IdP lokal
+menyediakan persona sintetis: `reporter`, `dispatcher`, `pic`, `lead`, dan
+`outsider` (kontrol workspace B). Persona bukan akun kantor; tidak perlu
+password eksternal. Hanya gunakan teks sintetis. Proses membuat cluster PostgreSQL
+sementara dengan SCRAM pada loopback, dan menghapusnya saat shutdown normal. Tidak
+menerima database bersama atau IdP eksternal. Cluster ini tidak membuktikan kebijakan
+retensi atau pemulihan produksi.
+
+Tetapkan `NEXORA_BROWSER_EXECUTABLE` ke Chromium yang dapat diluncurkan dalam sandbox
+untuk `bun run test:p0a:oidc` (browser, IdP, API, PostgreSQL) dan
+`bun run test:p0a:web` (browser dengan respons fixture). Jalankan
+`bun run test:p0a:pg` untuk kontrol transaksi pada PostgreSQL lokal. `bun run test:p0a:restore` membutuhkan
+`pg_dump` dan `pg_restore` dari distribusi yang sama dan memakai dua cluster sementara.
+Lihat [register bukti dan batas](docs/qa/p0a-closure-evidence.md): ini bukan G2, demo resmi, atau UAT.

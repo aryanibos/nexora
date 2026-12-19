@@ -60,11 +60,39 @@ test("preserves 27 reviewed source files; any drift enters explicit review", asy
 });
 
 test("maps 19 proposed API operations to the inventory and API spec", async () => {
-  assert.deepEqual(
-    await readFile(await projectFile(baseline.contract.file)),
-    await readFile(await projectFile(baseline.contract.archivedFile)),
-    "The active OpenAPI must match the archived reviewed contract",
+  assert.equal(
+    createHash("sha256")
+      .update(await readFile(await projectFile(baseline.contract.file)))
+      .digest("hex"),
+    baseline.contract.designSha256,
   );
+  // Only two operations and explicitly named, additive intake schemas may differ.
+  const archived = await load(baseline.contract.archivedFile);
+  const unchanged = structuredClone(design);
+  for (const [path, method] of [
+    ["/orgs/{orgId}/tickets", "post"],
+    ["/orgs/{orgId}/mutation-receipt", "get"],
+  ]) {
+    assert.deepEqual(
+      Object.keys(unchanged.paths[path][method].responses).sort(),
+      Object.keys(archived.paths[path][method].responses).sort(),
+    );
+    unchanged.paths[path][method] = archived.paths[path][method];
+  }
+  for (const schema of [
+    "IntakeCreate",
+    "IntakeLookupReceipt",
+    "NonIntakeLookupReceipt",
+    "IntakeFieldError",
+    "IntakeGeneric400",
+    "IntakeOutcomeUnknown",
+    "IntakeServiceUnavailable",
+  ]) {
+    assert.ok(!Object.hasOwn(archived.components.schemas, schema));
+    assert.ok(Object.hasOwn(unchanged.components.schemas, schema));
+    delete unchanged.components.schemas[schema];
+  }
+  assert.deepEqual(unchanged, archived);
   assert.equal(design.openapi, "3.1.0");
   assert.deepEqual(
     design.servers.map((server) => server.url),

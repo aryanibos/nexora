@@ -6,7 +6,7 @@
 
 - [Konvensi](01-conventions.md) · [Identitas](02-authentication.md) · [Routing](03-routing.md) · [Tiket](04-tickets.md)
 - [AI](05-ai.md) · [Laporan dan audit](06-reporting-and-audit.md) · [Endpoint lokal](07-system.md)
-- [OpenAPI 3.1](openapi-p0.yaml) byte-identik dengan usulan awal. [TSD](../technical-specs/_index.md) dan [RTM](../qa/requirements-traceability.md) menyimpan batas serta jejak.
+- [OpenAPI 3.1](openapi-p0.yaml) memuat [kontrak intake TL-S1-01](intake-p0a.md) untuk create/cek receipt. Arsip awal tetap utuh; 17 operasi lain tidak berubah. [TSD](../technical-specs/_index.md) dan [RTM](../qa/requirements-traceability.md) menyimpan batas serta jejak.
 
 | Method | Path relative to /api/v1 | Operation ID | Phase | Role and behavior |
 | --- | --- | --- | --- | --- |

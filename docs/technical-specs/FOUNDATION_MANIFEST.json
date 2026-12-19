@@ -69,8 +69,8 @@
     "designStatus": "Final for PO review, not approved",
     "serverPath": "/api/v1",
     "localRefs": {
-      "uses": 200,
-      "distinct": 33
+      "uses": 208,
+      "distinct": 39
     },
     "operationCount": 19,
     "operations": [
@@ -209,7 +209,8 @@
       }
     ],
     "documentTableFile": "docs/api-specs/_index.md",
-    "archivedFile": "_archive/pre-arx-docs-restructure-v0.2/docs/final-for-po-review/appendices/openapi-p0.yaml"
+    "archivedFile": "_archive/pre-arx-docs-restructure-v0.2/docs/final-for-po-review/appendices/openapi-p0.yaml",
+    "designSha256": "693d313bb2cef6d5dfd61c77fc24e2d61896d56bb5f7a4b02ffba9d15522bf46"
   },
   "approvedAppRoutes": [],
   "fixtures": {

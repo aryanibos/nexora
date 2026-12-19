@@ -8,7 +8,10 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 HERE = Path(__file__).resolve().parent
-BASE = HERE.parents[1] / "openapi-p0.yaml"
+# Historical preview remains reproducible against its immutable, SHA-pinned input.
+ROOT = HERE.parents[3]
+MANIFEST = json.loads((ROOT / "docs/technical-specs/FOUNDATION_MANIFEST.json").read_text())
+BASE = ROOT / MANIFEST["contract"]["archivedFile"]
 OUT = HERE / "intake-preview.openapi.json"
 BASE_HASH = "298e78f66b5c93a62764db97c178eb099280e8bcee6df963d1c0926d61da715c"
 KEY_SCHEMA = {"type": "string", "minLength": 1, "maxLength": 128,

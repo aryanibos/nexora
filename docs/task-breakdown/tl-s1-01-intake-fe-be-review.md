@@ -1,5 +1,7 @@
 # TL-S1-01 | Review FE/BE kontrak intake
 
+**Pembaruan TL-S1-01:** [kontrak intake terbaru](../api-specs/intake-p0a.md) menetapkan pilihan teknis W-01–03 pada OpenAPI aktif. Catatan review di bawah bersifat historis. Bukti adapter/runtime dan keputusan G2 tetap terpisah.
+
 **19 Desember 2026 · Ditelaah pada `6609eb3`.** Rekomendasi teknis, bukan tanda tangan tim. **GO untuk review bentuk respons; NO-GO untuk wiring, merge, atau penutupan G2.** Tidak ada kode atau schema yang diubah. [Keputusan produk](../decisions/2026-12-19-p0a-intake-replay-and-recovery.md) dan [batas input](../decisions/2026-12-19-p0a-demo-scope-and-input.md) tidak dibuka ulang.
 
 ## Rekomendasi bentuk respons

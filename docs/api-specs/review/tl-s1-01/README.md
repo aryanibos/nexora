@@ -1,6 +1,6 @@
 # TL-S1-01 · Preview kontrak intake P0A
 
-**Status: kandidat untuk review, bukan kontrak yang disahkan.** Disusun dari `dev` pada `833d13cd46d938c36d048b70bd839e322e43cf7a`. Dokumen ini tidak memasang endpoint, mengubah schema yang sedang direview, atau membuka G2.
+**Arsip preview awal, bukan sumber terbaru.** Untuk desain teknis saat ini gunakan [kontrak intake](../../intake-p0a.md) dan [OpenAPI aktif](../../openapi-p0.yaml). Bagian di bawah ini mendeskripsikan snapshot historis. Disusun dari `dev` pada `833d13cd46d938c36d048b70bd839e322e43cf7a`. Dokumen ini tidak memasang endpoint, mengubah schema yang sedang direview, atau membuka G2.
 
 [Acuan TL-S1-01](../../../task-breakdown/tl-s1-01-p0a-review.md) · [Temuan Astra](../../../task-breakdown/tl-s1-01-p0a-intake-contract-delta.md) · [OpenAPI dasar](../../openapi-p0.yaml) · [Preview dua operasi](intake-preview.openapi.json)
 

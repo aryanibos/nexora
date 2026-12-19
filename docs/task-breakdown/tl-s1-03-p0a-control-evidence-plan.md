@@ -11,6 +11,10 @@
 | Aksesibilitas dan integritas artefak | Rujuk demo untuk keyboard/fokus; tambahkan zoom/AT, tampilan mobile, dan bukti browser target sesuai scope yang disetujui. Kunci digest aplikasi, kontrak, skema, fixture dan bukti. | Matriks kondisi, hasil aktual, defect, digest, reviewer. UX QA/Tech/Security. T-13/T-20. |
 | Pause dan restart | Latih prosedur jika akses tak sah, dugaan kebocoran, audit gagal atau integritas tidak cocok. Hentikan permukaan yang terdampak, simpan bukti aman, uji ulang, dan minta otorisasi sebelum restart. | Waktu kejadian, dampak, penanggung jawab, bukti mitigasi, dan konfirmasi restart. SRE/Security/Tech. Tidak ada otomatisasi rilis. |
 
+## Lembar bukti
+
+Gunakan [lembar bukti TL-S1-03](../qa/p0a-control-evidence-worksheet.md) untuk menghimpun hasil dari satu build yang sama. Template tidak menetapkan ambang kapasitas, RTO/RPO, atau status lulus.
+
 ## Handoff sebelum eksekusi
 
 1. Security/Privacy meninjau batas data, akses, artefak dan mekanisme retensi/reset. SRE/Tech menetapkan profil dan ambang kapasitas, RTO/RPO, batas berhenti, bukti pemulihan, dan pemilik rollback. **Tidak ada angka ambang load/RTO/RPO yang disahkan lewat dokumen ini.**

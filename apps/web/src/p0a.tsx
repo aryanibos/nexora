@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { fetchP0a, isId, object } from "./p0a-intake";
 import { Report } from "./p0a-report";
 import { Tickets } from "./p0a-tickets";
+import { Icon, Wordmark } from "./p0a-ui";
+import "./p0a.css";
 
 type Session = { user_id: string; display_name: string; csrf_token: string };
 type Workspace = { org_id: string; label: string; membership_id: string };
@@ -42,6 +44,7 @@ export function P0a() {
     "checking",
   );
   const [workspace, setWorkspace] = useState("");
+  const [choice, setChoice] = useState("");
   const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
   const [message, setMessage] = useState("");
   const active = useRef<AbortController | null>(null);
@@ -51,6 +54,7 @@ export function P0a() {
     active.current?.abort();
     setSession(undefined);
     setWorkspace("");
+    setChoice("");
     setWorkspaces([]);
   }
   async function reconnect(input?: (typeof personas)[number], previous?: Session) {
@@ -107,6 +111,7 @@ export function P0a() {
     }
     setSession(next);
     setWorkspaces(spaces);
+    setChoice(spaces.length === 1 ? (spaces[0]?.org_id ?? "") : "");
     setState("ready");
   }
   useEffect(() => {
@@ -119,53 +124,42 @@ export function P0a() {
     setMessage("Sesi berakhir. Masuk kembali dengan akun yang sama untuk cek bukti pengiriman.");
   }
 
+  const selectedWorkspace = workspaces.find((w) => w.org_id === workspace);
+  if (session && state === "ready" && selectedWorkspace) {
+    return (
+      <main className="p0a-main">
+        <ActiveWorkspace
+          key={`${session.user_id}:${workspace}`}
+          session={session}
+          workspace={workspace}
+          label={selectedWorkspace.label}
+          onUnauthorized={sessionExpired}
+          onSwitch={() => setWorkspace("")}
+          onLogout={() => void reconnect(undefined, session)}
+        />
+      </main>
+    );
+  }
   return (
-    <main className="p0a-main">
-      <header className="p0a-header">
-        <div>
-          <p className="brand">
-            NEXORA <span>P0A · uji lokal</span>
-          </p>
-          <h1>Ruang kerja laporan</h1>
-          <p>Satu antrean sintetis. Jangan masukkan data nyata.</p>
-        </div>
-        <a href="/">Cek koneksi</a>
+    <main className="p0a-main p0a-access">
+      <header>
+        <Wordmark subtitle="Workspace service desk" />
       </header>
-      <p role="status">{state === "checking" ? "Memeriksa sesi…" : message}</p>
-      {state === "unavailable" && <button onClick={() => void reconnect()}>Cek sesi lagi</button>}
-      {(state === "signed-out" || state === "unavailable") && (
-        <section className="p0a-card">
-          <h2>Akses privat</h2>
-          {state === "signed-out" && (
-            <a className="p0a-primary" href="/api/v1/local/oidc/login">
-              Masuk dengan OIDC lokal
-            </a>
-          )}
-          {fixture && (
-            <fieldset>
-              <legend>Persona fixture sintetis</legend>
-              {personas.map((persona) => (
-                <button type="button" key={persona} onClick={() => void reconnect(persona)}>
-                  {persona}
-                </button>
-              ))}
-            </fieldset>
-          )}
-        </section>
-      )}
-      {session && state === "ready" && (
-        <>
-          <section className="p0a-card">
-            <h2>Pilih ruang kerja</h2>
-            <p>Masuk sebagai {session.display_name}</p>
-            <button onClick={() => void reconnect(undefined, session)}>Keluar</button>
+      <section className="p0a-access-card" aria-labelledby="p0a-access-title">
+        <h1 id="p0a-access-title">{state === "ready" ? "Pilih workspace" : "Masuk ke NEXORA"}</h1>
+        <p role="status" className="p0a-feedback">
+          {state === "checking" ? "Memeriksa sesi…" : message}
+        </p>
+        {session && state === "ready" ? (
+          <>
+            <p>Workspace yang ditampilkan sesuai keanggotaan akun ini.</p>
             {workspaces.length ? (
               <>
                 <label htmlFor="p0a-workspace">Ruang kerja</label>
                 <select
                   id="p0a-workspace"
-                  value={workspace}
-                  onChange={(e) => setWorkspace(e.currentTarget.value)}
+                  value={choice}
+                  onChange={(e) => setChoice(e.currentTarget.value)}
                 >
                   <option value="">Pilih ruang kerja</option>
                   {workspaces.map((w) => (
@@ -174,21 +168,54 @@ export function P0a() {
                     </option>
                   ))}
                 </select>
+                <button
+                  type="button"
+                  className="p0a-primary"
+                  disabled={!choice}
+                  onClick={() => setWorkspace(choice)}
+                >
+                  Buka workspace
+                </button>
               </>
             ) : (
               <p>Belum ada keanggotaan aktif.</p>
             )}
-          </section>
-          {workspace && (
-            <ActiveWorkspace
-              key={`${session.user_id}:${workspace}`}
-              session={session}
-              workspace={workspace}
-              onUnauthorized={sessionExpired}
-            />
-          )}
-        </>
-      )}
+            <button type="button" onClick={() => void reconnect(undefined, session)}>
+              Keluar
+            </button>
+          </>
+        ) : (
+          <>
+            <p>Gunakan akun yang terhubung ke workspace. Tidak ada pendaftaran publik.</p>
+            <div className="p0a-access-hint">
+              <strong>Akun workspace</strong>
+              <p>Anda akan diarahkan ke penyedia identitas workspace.</p>
+            </div>
+            {state === "signed-out" && (
+              <a className="p0a-primary" href="/api/v1/local/oidc/login">
+                Lanjutkan untuk masuk
+              </a>
+            )}
+            {state === "unavailable" && (
+              <button type="button" onClick={() => void reconnect()}>
+                Cek sesi lagi
+              </button>
+            )}
+            {fixture && (state === "signed-out" || state === "unavailable") && (
+              <fieldset>
+                <legend>Persona fixture sintetis</legend>
+                {personas.map((persona) => (
+                  <button type="button" key={persona} onClick={() => void reconnect(persona)}>
+                    {persona}
+                  </button>
+                ))}
+              </fieldset>
+            )}
+            <p className="p0a-help">Butuh akses? Hubungi admin workspace.</p>
+          </>
+        )}
+      </section>
+      <footer>NEXORA / AKSES INTERNAL · P0A SINTETIS</footer>
     </main>
   );
 }
@@ -196,12 +223,20 @@ export function P0a() {
 function ActiveWorkspace({
   session,
   workspace,
+  label,
+  onSwitch,
+  onLogout,
   onUnauthorized,
 }: {
   session: Session;
   workspace: string;
+  label: string;
+  onSwitch: () => void;
+  onLogout: () => void;
   onUnauthorized: () => void;
 }) {
+  const [view, setView] = useState<"queue" | "report">("queue");
+  const [selected, setSelected] = useState("");
   const [revision, setRevision] = useState(0);
   const [grants, setGrants] = useState<string[]>();
   useEffect(() => {
@@ -224,25 +259,102 @@ function ActiveWorkspace({
     );
     return () => controller.abort();
   }, [workspace]);
-  if (!grants) return <p role="status">Memeriksa izin ruang kerja…</p>;
+  const canReport = grants?.includes("report");
+  const isReport = view === "report" && canReport;
+  const [receiptScreen, setReceiptScreen] = useState(false);
+  const heading = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!selected && !isReport) heading.current?.focus();
+  }, [selected, isReport]);
+  function nav(next: "queue" | "report", id = "") {
+    setSelected(id);
+    setView(next);
+  }
   return (
-    <div className="p0a-layout">
-      {grants.includes("report") && (
-        <Report
-          actor={session.user_id}
-          workspace={workspace}
-          csrf={session.csrf_token}
-          onUnauthorized={onUnauthorized}
-          onCommitted={() => setRevision((x) => x + 1)}
-        />
-      )}
-      <Tickets
-        actor={session.user_id}
-        workspace={workspace}
-        csrf={session.csrf_token}
-        revision={revision}
-        onUnauthorized={onUnauthorized}
-      />
+    <div className={`p0a-shell${isReport ? " p0a-shell-report" : ""}`}>
+      <aside className="p0a-sidebar">
+        <Wordmark subtitle={label} />
+        <nav aria-label="Navigasi workspace">
+          <button aria-current={!isReport ? "page" : undefined} onClick={() => nav("queue")}>
+            <Icon name="inbox" />
+            Antrean tiket
+          </button>
+          {canReport && (
+            <button aria-current={isReport ? "page" : undefined} onClick={() => nav("report")}>
+              <Icon name="plus" />
+              Buat laporan
+            </button>
+          )}
+        </nav>
+        <div className="p0a-queue-name">
+          <small>ANTREAN SAYA</small>
+          <span>Antrean sintetis</span>
+        </div>
+        <div className="p0a-account">
+          <strong>{session.display_name}</strong>
+          <button type="button" onClick={onSwitch}>
+            Ganti workspace
+          </button>
+          <button type="button" onClick={onLogout}>
+            Keluar
+          </button>
+        </div>
+      </aside>
+      <div className="p0a-workspace">
+        {!selected && (
+          <header className="p0a-bar" ref={heading} tabIndex={-1}>
+            {isReport ? (
+              <button onClick={() => nav("queue")}>
+                <Icon name="back" />
+                Antrean tiket
+              </button>
+            ) : (
+              <strong>Antrean tiket</strong>
+            )}
+            {isReport && <span>{receiptScreen ? "Bukti penerimaan" : "Buat laporan"}</span>}
+            {!isReport && !selected && canReport && (
+              <button className="p0a-primary" onClick={() => nav("report")}>
+                <Icon name="plus" />
+                Buat laporan
+              </button>
+            )}
+          </header>
+        )}
+        {!grants && (
+          <p className="p0a-page" role="status">
+            Memeriksa izin ruang kerja…
+          </p>
+        )}
+        {canReport && (
+          <div hidden={!isReport}>
+            <Report
+              actor={session.user_id}
+              workspace={workspace}
+              csrf={session.csrf_token}
+              visible={!!isReport}
+              onUnauthorized={onUnauthorized}
+              onCommitted={() => {
+                setReceiptScreen(true);
+                setRevision((x) => x + 1);
+              }}
+              onNew={() => setReceiptScreen(false)}
+              onBack={() => nav("queue")}
+              onTicket={(id) => nav("queue", id)}
+            />
+          </div>
+        )}
+        {grants && !isReport && (
+          <Tickets
+            actor={session.user_id}
+            workspace={workspace}
+            csrf={session.csrf_token}
+            revision={revision}
+            onUnauthorized={onUnauthorized}
+            selected={selected}
+            onSelect={setSelected}
+          />
+        )}
+      </div>
     </div>
   );
 }

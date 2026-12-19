@@ -18,12 +18,18 @@ import {
   type Receipt,
 } from "./p0a-intake";
 
+import { Icon, TicketState, Time } from "./p0a-ui";
+
 type Props = {
   actor: string;
   workspace: string;
   csrf: string;
   onUnauthorized: () => void;
   onCommitted: () => void;
+  visible: boolean;
+  onNew: () => void;
+  onBack: () => void;
+  onTicket: (id: string) => void;
 };
 
 function journal(slot: string): PendingState {
@@ -59,7 +65,17 @@ const issueCopy = {
   invalid_type: "Format teks tidak valid.",
 };
 
-export function Report({ actor, workspace, csrf, onUnauthorized, onCommitted }: Props) {
+export function Report({
+  actor,
+  workspace,
+  csrf,
+  onUnauthorized,
+  onCommitted,
+  onNew,
+  visible,
+  onBack,
+  onTicket,
+}: Props) {
   const slot = pendingSlot(actor, workspace);
   const prefix = `/api/v1/orgs/${workspace}`;
   const [pending, setPending] = useState(() => journal(slot));
@@ -71,6 +87,7 @@ export function Report({ actor, workspace, csrf, onUnauthorized, onCommitted }: 
   const [priority, setPriority] = useState<IntakePriority | "">("");
   const [issues, setIssues] = useState<IntakeIssues>({});
   const active = useRef<AbortController | null>(null);
+  const reportTitle = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     function synchronize(event: StorageEvent) {
@@ -83,6 +100,9 @@ export function Report({ actor, workspace, csrf, onUnauthorized, onCommitted }: 
       window.removeEventListener("storage", synchronize);
     };
   }, [slot]);
+  useEffect(() => {
+    if (visible) reportTitle.current?.focus();
+  }, [receipt, visible]);
   function begin() {
     const controller = new AbortController();
     active.current = controller;
@@ -234,84 +254,157 @@ export function Report({ actor, workspace, csrf, onUnauthorized, onCommitted }: 
     }
   }
 
-  return (
-    <section aria-labelledby="p0a-report-title" className="p0a-card">
-      <h2 id="p0a-report-title">Buat laporan</h2>
-      <p>Untuk uji P0A. Pakai teks sintetis saja.</p>
-      <p role="status">{notice}</p>
-      {receipt && (
-        <dl aria-label="Bukti penerimaan">
-          <div>
-            <dt>ID tiket</dt>
-            <dd>{receipt.ticket_id}</dd>
-          </div>
-          <div>
-            <dt>Diterima</dt>
-            <dd>
-              <time dateTime={receipt.received_at}>{receipt.received_at}</time>
-            </dd>
-          </div>
-          <div>
-            <dt>Status awal</dt>
-            <dd>New</dd>
-          </div>
-        </dl>
-      )}
-      {pending && pending !== "unavailable" && (
-        <div>
-          <p>Bukti penerimaan belum terkonfirmasi. Cek pengiriman yang sama.</p>
-          <button type="button" onClick={() => void checkAgain()} disabled={busy}>
-            Cek lagi
-          </button>
-        </div>
-      )}
-      {pending === "unavailable" && (
-        <p role="alert">
-          Status kirim tidak bisa dibaca. Pengiriman baru ditahan. Minta Team Lead berizin
-          memeriksa.
+  if (receipt)
+    return (
+      <section className="p0a-page" aria-labelledby="p0a-report-title">
+        <h1 id="p0a-report-title" ref={reportTitle} tabIndex={-1}>
+          Laporan sudah diterima
+        </h1>
+        <p className="p0a-muted">
+          Bukti penerimaan adalah catatan awal tiket, bukan status terkini.
         </p>
-      )}
-      <form onSubmit={(event) => void submit(event)} noValidate>
-        <label htmlFor="p0a-title">Judul (maksimal 120 karakter)</label>
-        <input
-          id="p0a-title"
-          value={title}
-          onChange={(e) => setTitle(e.currentTarget.value)}
-          required
-          readOnly={!!pending}
-          aria-invalid={!!issues.title}
-          aria-describedby={issues.title ? "p0a-title-error" : undefined}
-        />
-        {issues.title && <p id="p0a-title-error">{issueCopy[issues.title]}</p>}
-        <label htmlFor="p0a-description">Deskripsi (maksimal 2.000 karakter)</label>
-        <textarea
-          id="p0a-description"
-          rows={4}
-          value={description}
-          onChange={(e) => setDescription(e.currentTarget.value)}
-          required
-          readOnly={!!pending}
-          aria-invalid={!!issues.description}
-          aria-describedby={issues.description ? "p0a-description-error" : undefined}
-        />
-        {issues.description && <p id="p0a-description-error">{issueCopy[issues.description]}</p>}
-        <label htmlFor="p0a-priority">Prioritas (opsional)</label>
-        <select
-          id="p0a-priority"
-          value={priority}
-          onChange={(e) => setPriority(e.currentTarget.value as IntakePriority | "")}
-          disabled={!!pending}
-        >
-          <option value="">Tanpa prioritas</option>
-          <option value="low">Rendah</option>
-          <option value="normal">Normal</option>
-          <option value="high">Tinggi</option>
-          <option value="critical">Kritis</option>
-        </select>
-        <button className="p0a-primary" type="submit" disabled={busy || !!pending}>
-          Kirim laporan
-        </button>
-      </form>
+        <div className="p0a-card p0a-receipt">
+          <header className="p0a-card-heading">
+            <h2>Bukti penerimaan</h2>
+            <Icon name="check" />
+          </header>
+          <p className="p0a-feedback" role="status">
+            {notice}
+          </p>
+          <dl aria-label="Bukti penerimaan">
+            <div>
+              <dt>ID tiket</dt>
+              <dd className="p0a-id">{receipt.ticket_id}</dd>
+            </div>
+            <div>
+              <dt>Diterima</dt>
+              <dd>
+                <Time value={receipt.received_at} />
+              </dd>
+            </div>
+            <div>
+              <dt>Status awal</dt>
+              <dd>
+                <TicketState state="new" />
+              </dd>
+            </div>
+          </dl>
+          <footer className="p0a-form-actions">
+            <button
+              type="button"
+              className="p0a-primary"
+              onClick={() => onTicket(receipt.ticket_id)}
+            >
+              Lihat tiket
+            </button>
+            <button type="button" onClick={onBack}>
+              Kembali ke antrean
+            </button>
+            {!pending && (
+              <button
+                type="button"
+                onClick={() => {
+                  setReceipt(undefined);
+                  setNotice("");
+                  onNew();
+                }}
+              >
+                Buat laporan lagi
+              </button>
+            )}
+          </footer>
+        </div>
+      </section>
+    );
+  return (
+    <section aria-labelledby="p0a-report-title" className="p0a-page">
+      <h1 id="p0a-report-title" ref={reportTitle} tabIndex={-1}>
+        Buat laporan
+      </h1>
+      <p className="p0a-muted">Laporkan masalah ke antrean sintetis.</p>
+      <div className="p0a-report-grid">
+        <div className="p0a-card">
+          <header className="p0a-card-heading">
+            <h2>Informasi laporan</h2>
+          </header>
+          <p role="status" className="p0a-feedback">
+            {notice}
+          </p>
+          {pending && pending !== "unavailable" && (
+            <div>
+              <p>Bukti penerimaan belum terkonfirmasi. Cek pengiriman yang sama.</p>
+              <button type="button" onClick={() => void checkAgain()} disabled={busy}>
+                Cek lagi
+              </button>
+            </div>
+          )}
+          {pending === "unavailable" && (
+            <p role="alert">
+              Status kirim tidak bisa dibaca. Pengiriman baru ditahan. Minta Team Lead berizin
+              memeriksa.
+            </p>
+          )}
+          <form onSubmit={(event) => void submit(event)} noValidate>
+            <label htmlFor="p0a-title">Judul (maksimal 120 karakter)</label>
+            <input
+              id="p0a-title"
+              value={title}
+              onChange={(e) => setTitle(e.currentTarget.value)}
+              required
+              readOnly={!!pending}
+              aria-invalid={!!issues.title}
+              aria-describedby={issues.title ? "p0a-title-error" : undefined}
+            />
+            <small className="p0a-counter" aria-hidden="true">
+              {Array.from(title).length} / 120
+            </small>
+            {issues.title && <p id="p0a-title-error">{issueCopy[issues.title]}</p>}
+            <label htmlFor="p0a-description">Deskripsi (maksimal 2.000 karakter)</label>
+            <textarea
+              id="p0a-description"
+              rows={4}
+              value={description}
+              onChange={(e) => setDescription(e.currentTarget.value)}
+              required
+              readOnly={!!pending}
+              aria-invalid={!!issues.description}
+              aria-describedby={issues.description ? "p0a-description-error" : undefined}
+            />
+            <small className="p0a-counter" aria-hidden="true">
+              {Array.from(description).length} / 2.000
+            </small>
+            {issues.description && (
+              <p id="p0a-description-error">{issueCopy[issues.description]}</p>
+            )}
+            <label htmlFor="p0a-priority">Prioritas (opsional)</label>
+            <select
+              id="p0a-priority"
+              value={priority}
+              onChange={(e) => setPriority(e.currentTarget.value as IntakePriority | "")}
+              disabled={!!pending}
+            >
+              <option value="">Tanpa prioritas</option>
+              <option value="low">Rendah</option>
+              <option value="normal">Normal</option>
+              <option value="high">Tinggi</option>
+              <option value="critical">Kritis</option>
+            </select>
+            <footer className="p0a-form-actions">
+              <button type="button" onClick={onBack} disabled={busy}>
+                Kembali
+              </button>
+              <button className="p0a-primary" type="submit" disabled={busy || !!pending}>
+                Kirim laporan
+              </button>
+            </footer>
+          </form>
+        </div>
+        <aside className="p0a-card p0a-report-aside">
+          <h2>Antrean tujuan</h2>
+          <p>Antrean sintetis</p>
+          <p>Jelaskan langkah kejadian. Jangan masukkan data nyata, kredensial, atau lampiran.</p>
+        </aside>
+      </div>
     </section>
   );
 }

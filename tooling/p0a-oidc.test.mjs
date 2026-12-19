@@ -20,19 +20,28 @@ function byButton(page, name) {
   return page.getByRole("button", { name, exact: true });
 }
 
-async function login(browser, origin, persona) {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+async function capture(page, name) {
+  const folder = process.env.NEXORA_SCREENSHOTS;
+  if (folder) await page.screenshot({ path: `${folder}/${name}.png` });
+}
+
+async function login(browser, origin, persona, width = 390) {
+  const page = await browser.newPage({ viewport: { width, height: width === 390 ? 844 : 790 } });
   await page.route("**/*", (route) => {
     const u = new URL(route.request().url());
     return u.protocol === "http:" && u.hostname === "127.0.0.1" ? route.continue() : route.abort();
   });
   await page.goto(origin + "/p0a");
-  await page.getByRole("link", { name: "Masuk dengan OIDC lokal" }).click();
+  const login = page.getByRole("link", { name: "Lanjutkan untuk masuk" });
+  await login.waitFor();
+  if (persona === "lead") await capture(page, "01-login");
+  await login.click();
   await page.getByLabel("Akun sintetis").selectOption(persona);
   await byButton(page, "Masuk untuk uji").click();
   await byButton(page, "Izinkan untuk uji").click();
   await page.waitForURL(origin + "/p0a");
   await page.getByLabel("Ruang kerja").selectOption({ index: 1 });
+  await page.getByRole("button", { name: "Buka workspace", exact: true }).click();
   return page;
 }
 
@@ -68,10 +77,16 @@ test(
       });
       const title = "Uji sintetis OIDC P0A";
       const reporter = await login(browser, local.webOrigin, "reporter");
+      await byButton(reporter, "Buat laporan").last().click();
       await reporter.getByLabel("Judul (maksimal 120 karakter)").fill(title);
       await reporter
         .getByLabel("Deskripsi (maksimal 2.000 karakter)")
         .fill("Data sintetis. Perangkat uji tidak merespons.");
+      assert.equal(
+        await reporter.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        true,
+      );
+      await capture(reporter, "02-mobile-intake");
       const receipt = await action(reporter, "Kirim laporan", "/tickets", 201);
       await reporter
         .getByRole("definition")
@@ -79,6 +94,17 @@ test(
         .first()
         .waitFor();
       assert.equal(receipt.initial_state, "new");
+      assert.equal(
+        await reporter.evaluate(() => document.activeElement?.textContent),
+        "Laporan sudah diterima",
+      );
+      await capture(reporter, "03-mobile-receipt");
+      await byButton(reporter, "Buat laporan lagi").press("Enter");
+      await reporter.getByRole("heading", { name: "Buat laporan", exact: true }).waitFor();
+      assert.equal(
+        await reporter.evaluate(() => document.activeElement?.textContent),
+        "Buat laporan",
+      );
       const dispatcher = await login(browser, local.webOrigin, "dispatcher");
       await byButton(dispatcher, title).click();
       await action(dispatcher, "Mulai triase", "/transitions");
@@ -94,9 +120,29 @@ test(
       await action(pic, "Mulai pekerjaan", "/transitions");
       await pic.getByLabel("Bukti penyelesaian").fill("Perangkat fixture sudah merespons.");
       await action(pic, "Kirim bukti penyelesaian", "/transitions");
+      await pic.getByText("Aksi terkonfirmasi.").waitFor();
       assert.equal(await byButton(pic, "Verifikasi dan tutup").count(), 0);
-      const lead = await login(browser, local.webOrigin, "lead");
+      assert.equal(
+        await pic.getByText("Perangkat fixture sudah merespons.", { exact: true }).count(),
+        0,
+      );
+      const lead = await login(browser, local.webOrigin, "lead", 1216);
+      const search = lead.getByRole("searchbox", { name: "Cari judul atau ID tiket" });
+      await search.fill("tidak-ada-tiket");
+      await lead.getByText("Tidak ada tiket yang cocok.").waitFor();
+      await search.fill(receipt.ticket_id);
+      await byButton(lead, title).waitFor();
+      await search.clear();
+      await capture(lead, "04-desktop-queue");
       await byButton(lead, title).click();
+      await lead.getByText("Laporan masuk", { exact: true }).waitFor();
+      await lead.getByText("Perangkat fixture sudah merespons.", { exact: true }).waitFor();
+      await capture(lead, "05-desktop-verification");
+      await byButton(lead, "Bukti").click();
+      assert.equal(
+        await lead.getByText("Perangkat fixture sudah merespons.", { exact: true }).count(),
+        1,
+      );
       const result = await action(lead, "Verifikasi dan tutup", "/transitions");
       assert.equal(result.state, "closed");
       const outsider = await login(browser, local.webOrigin, "outsider");

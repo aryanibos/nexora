@@ -148,6 +148,13 @@ test("P0A uses real PostgreSQL for isolated ticket lifecycle, receipts, and roll
         await move(actor, id, "resolved", 4, { evidence_note: "Bukti sintetis diperiksa." }),
         200,
       );
+      const actionPath = "/tickets/" + id + "/local/actions";
+      const review = expect(await get(lead, actionPath), 200);
+      assert.equal(review.ticket_id, id);
+      assert.equal(review.version, 5);
+      assert.equal(review.verification_evidence, "Bukti sintetis diperiksa.");
+      assert.equal(expect(await get(reporter, actionPath), 200).verification_evidence, undefined);
+      expect(await get(outsider, actionPath), 403);
       if (assignee === "lead") {
         assert.equal(expect(await move(lead, id, "closed", 5), 200).state, "closed");
         const [audit] =
@@ -155,6 +162,7 @@ test("P0A uses real PostgreSQL for isolated ticket lifecycle, receipts, and roll
         assert.equal(audit.grant_basis, "verify");
         continue;
       }
+      assert.equal(expect(await get(pic, actionPath), 200).verification_evidence, undefined);
       expect(await move(pic, id, "closed", 5), 403);
       const [before] =
         await db.owner`SELECT first_assigned_at,first_resolved_at FROM nexora_p0a.ticket WHERE id=${id}`;
@@ -170,6 +178,7 @@ test("P0A uses real PostgreSQL for isolated ticket lifecycle, receipts, and roll
         200,
       );
       assert.equal(answer.state, count.n ? "manual_triage" : "in_progress");
+      assert.equal(expect(await get(lead, actionPath), 200).verification_evidence, undefined);
       const [after] =
         await db.owner`SELECT pic,first_assigned_at,first_resolved_at FROM nexora_p0a.ticket WHERE id=${id}`;
       assert.equal(after.pic, count.n ? null : personas.pic[0]);

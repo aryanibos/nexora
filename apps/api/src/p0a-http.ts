@@ -298,9 +298,19 @@ export function wireP0a(app: FastifyInstance, options: P0aOptions) {
   api("GET", ticket + "/local/actions", async (r, reply) =>
     send(
       200,
-      await scope(r, authenticated(r), 403, async (s) => ({
-        actions: actions(s, await fetchTicket(s, tid(r))),
-      })),
+      await scope(r, authenticated(r), 403, async (s) => {
+        const t = await fetchTicket(s, tid(r));
+        return {
+          ticket_id: t.id,
+          version: t.version,
+          actions: actions(s, t),
+          ...(s.member.grants.includes("verify") &&
+          (t.state === "resolved" || t.state === "closed") &&
+          t.evidence
+            ? { verification_evidence: t.evidence }
+            : {}),
+        };
+      }),
       reply,
     ),
   );

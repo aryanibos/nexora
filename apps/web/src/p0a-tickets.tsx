@@ -8,6 +8,7 @@ import {
   readActionProof,
   type ActionIntent,
 } from "./p0a-action-journal";
+import { Icon, TicketState, Time } from "./p0a-ui";
 
 type Action = "manual_triage" | "manual_assign" | "in_progress" | "resolved" | "closed" | "return";
 const actionNames: Record<Action, string> = {
@@ -35,6 +36,7 @@ type Ticket = {
   state: string;
   version: number;
   description?: string;
+  received_at?: string;
   queue_id?: string | null;
   category_id?: string | null;
 };
@@ -62,6 +64,7 @@ function ticket(value: unknown): Ticket | undefined {
     state: x.state,
     version: x.version,
     description: x.description,
+    received_at: typeof x.received_at === "string" ? x.received_at : undefined,
     queue_id: x.queue_id,
     category_id: x.category_id,
   };
@@ -110,13 +113,30 @@ type Parts = {
   onUnauthorized: () => void;
 };
 
-export function Tickets({ actor, workspace, csrf, revision, onUnauthorized }: Parts) {
+const filters = [
+  { id: "all", label: "Semua" },
+  { id: "new", label: "Baru" },
+  { id: "manual_triage", label: "Perlu PIC" },
+  { id: "resolved", label: "Menunggu verifikasi" },
+] as const;
+
+export function Tickets({
+  actor,
+  workspace,
+  csrf,
+  revision,
+  onUnauthorized,
+  selected,
+  onSelect,
+}: Parts & { selected: string; onSelect: (id: string) => void }) {
   const prefix = `/api/v1/orgs/${workspace}`;
   const [rows, setRows] = useState<Ticket[]>();
-  const [selected, setSelected] = useState("");
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState<string>("all");
   const [issue, setIssue] = useState("");
   const [listVersion, setListVersion] = useState(0);
   useEffect(() => {
+    if (selected) return;
     const controller = new AbortController();
     setIssue("");
     setRows(undefined);
@@ -136,42 +156,127 @@ export function Tickets({ actor, workspace, csrf, revision, onUnauthorized }: Pa
       setRows(decoded.filter((x): x is Ticket => !!x));
     });
     return () => controller.abort();
-  }, [prefix, revision, listVersion]);
+  }, [prefix, revision, listVersion, selected]);
+  if (selected)
+    return (
+      <TicketPanel
+        key={selected}
+        actor={actor}
+        prefix={prefix}
+        id={selected}
+        csrf={csrf}
+        onUnauthorized={onUnauthorized}
+        onBack={() => onSelect("")}
+      />
+    );
+  const term = query.trim().toLocaleLowerCase("id");
+  const visible = rows?.filter(
+    (x) =>
+      (filter === "all" || x.state === filter) &&
+      (x.title.toLocaleLowerCase("id").includes(term) || x.ticket_id.toLowerCase().includes(term)),
+  );
   return (
-    <section className="p0a-card">
-      <h2>Daftar tiket</h2>
-      <button onClick={() => setListVersion((x) => x + 1)}>Muat ulang daftar</button>
+    <section className="p0a-page" aria-labelledby="p0a-queue-title">
+      <h1 id="p0a-queue-title">Antrean tiket</h1>
+      <p className="p0a-muted">Tinjau dan kelola tiket yang dapat Anda akses.</p>
+      <div className="p0a-tabs" role="group" aria-label="Saring berdasarkan status">
+        {filters.map((item) => (
+          <button
+            key={item.id}
+            aria-pressed={filter === item.id}
+            onClick={() => setFilter(item.id)}
+          >
+            {item.label}
+            {rows ? (
+              <span>{rows.filter((x) => item.id === "all" || x.state === item.id).length}</span>
+            ) : null}
+          </button>
+        ))}
+      </div>
+      <div className="p0a-toolbar">
+        <label className="p0a-search">
+          <Icon name="search" />
+          <input
+            type="search"
+            aria-label="Cari judul atau ID tiket"
+            placeholder="Cari judul atau ID tiket"
+            value={query}
+            onChange={(e) => setQuery(e.currentTarget.value)}
+          />
+        </label>
+        <button onClick={() => setListVersion((x) => x + 1)}>Muat ulang daftar</button>
+      </div>
       {issue && <p role="alert">{issue}</p>}
       {!rows && !issue && <p role="status">Memuat tiket…</p>}
-      {rows?.length === 0 && <p>Belum ada tiket yang dapat dilihat.</p>}
-      {!!rows?.length && (
-        <ul>
-          {rows.map((item) => (
-            <li key={item.ticket_id}>
-              <button
-                aria-pressed={selected === item.ticket_id}
-                onClick={() => setSelected(item.ticket_id)}
-              >
-                {item.title}
-              </button>
-              <span>{item.state}</span>
-            </li>
-          ))}
-        </ul>
+      {rows?.length === 0 && <div className="p0a-empty">Belum ada tiket yang dapat dilihat.</div>}
+      {!!rows?.length && visible?.length === 0 && (
+        <div className="p0a-empty">Tidak ada tiket yang cocok.</div>
       )}
-      {selected && (
-        <TicketPanel
-          key={selected}
-          actor={actor}
-          prefix={prefix}
-          id={selected}
-          csrf={csrf}
-          onUnauthorized={onUnauthorized}
-          onChanged={() => setListVersion((x) => x + 1)}
-        />
+      {!!visible?.length && (
+        <div className="p0a-table-wrap">
+          <table className="p0a-table">
+            <thead>
+              <tr>
+                <th scope="col">Tiket</th>
+                <th scope="col">Antrean</th>
+                <th scope="col">Status</th>
+                <th scope="col">Diterima</th>
+              </tr>
+            </thead>
+            <tbody>
+              {visible.map((item) => (
+                <tr key={item.ticket_id}>
+                  <th scope="row">
+                    <button onClick={() => onSelect(item.ticket_id)}>{item.title}</button>
+                  </th>
+                  <td>Antrean sintetis</td>
+                  <td>
+                    <TicketState state={item.state} />
+                  </td>
+                  <td>
+                    <Time value={item.received_at} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {rows && (
+        <p className="p0a-count" role="status">
+          {visible?.length ?? 0} dari {rows.length} tiket yang dimuat
+        </p>
       )}
     </section>
   );
+}
+
+const eventLabels: Record<string, string> = Object.assign(Object.create(null), {
+  ticket_created: "Laporan masuk",
+  manual_triage: "Triase manual",
+  manual_assign: "PIC ditetapkan",
+  in_progress: "Pekerjaan dimulai",
+  resolved: "Bukti penyelesaian dikirim",
+  closed: "Tiket ditutup",
+  return: "Dikembalikan untuk perbaikan",
+});
+type TicketEvent = { event_id: string; label: string; at: string };
+function readEvents(value: unknown): TicketEvent[] | undefined {
+  const entries = object(value)?.events;
+  if (!Array.isArray(entries)) return;
+  const events: TicketEvent[] = [];
+  for (const entry of entries) {
+    const x = object(entry);
+    if (
+      !isId(x?.event_id) ||
+      typeof x.label !== "string" ||
+      typeof x.at !== "string" ||
+      !Number.isFinite(Date.parse(x.at))
+    )
+      return;
+    events.push({ event_id: x.event_id, label: x.label, at: x.at });
+  }
+  return events;
 }
 
 function TicketPanel({
@@ -180,18 +285,25 @@ function TicketPanel({
   id,
   csrf,
   onUnauthorized,
-  onChanged,
+  onBack,
 }: {
   actor: string;
   prefix: string;
   id: string;
   csrf: string;
   onUnauthorized: () => void;
-  onChanged: () => void;
+  onBack: () => void;
 }) {
   const path = `${prefix}/tickets/${id}`;
+  const backButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => backButton.current?.focus(), []);
   const journalSlot = actionSlot(actor, prefix, id);
   const [pendingAction, setPendingAction] = useState(() => actionJournal(journalSlot));
+  const [events, setEvents] = useState<TicketEvent[]>();
+  const [historyIssue, setHistoryIssue] = useState(false);
+  const [evidenceNote, setEvidenceNote] = useState("");
+  const [showEvidence, setShowEvidence] = useState(false);
+  const hasEvidence = Boolean(evidenceNote);
   const [detail, setDetail] = useState<Ticket>();
   const [actions, setActions] = useState<Action[]>([]);
   const [options, setOptions] = useState<Catalog>();
@@ -222,8 +334,18 @@ function TicketPanel({
     setDetail(undefined);
     setActions([]);
     setOptions(undefined);
+    setEvents(undefined);
+    setHistoryIssue(false);
+    setEvidenceNote("");
     setLoadIssue("");
     const init = { signal: controller.signal };
+    void fetchP0a(`${path}/events`, init).then((r) => {
+      if (controller.signal.aborted) return;
+      if (r?.status === 401) return onUnauthorized();
+      const next = r?.status === 200 ? readEvents(r.payload) : undefined;
+      if (next) setEvents(next);
+      else setHistoryIssue(true);
+    });
     void Promise.all([fetchP0a(path, init), fetchP0a(`${path}/local/actions`, init)]).then(
       async ([r, a]) => {
         if (controller.signal.aborted) return;
@@ -233,9 +355,14 @@ function TicketPanel({
           setLoadIssue("Tiket tidak dapat dibuka.");
           return;
         }
-        const rawActions = object(a?.payload)?.actions;
+        const actionSnapshot = object(a?.payload);
+        const rawActions = actionSnapshot?.actions;
         if (a?.status !== 200 || !Array.isArray(rawActions)) {
           setLoadIssue("Izin aksi belum dapat dipastikan.");
+          return;
+        }
+        if (actionSnapshot?.ticket_id !== id || actionSnapshot.version !== next.version) {
+          setLoadIssue("Tiket berubah saat dimuat. Muat ulang sebelum mengambil tindakan.");
           return;
         }
         const allowed = rawActions.filter(
@@ -243,6 +370,8 @@ function TicketPanel({
         );
         setDetail(next);
         setActions(allowed);
+        const note = object(a.payload)?.verification_evidence;
+        if (typeof note === "string") setEvidenceNote(note);
         if (allowed.includes("manual_assign")) {
           const c = await fetchP0a(`${prefix}/catalog`, init);
           if (controller.signal.aborted) return;
@@ -266,13 +395,13 @@ function TicketPanel({
   }, [path, prefix, id, loadVersion]);
 
   function actionConfirmed(intent: ActionIntent) {
+    setShowEvidence(false);
     setPendingAction(clearAction(journalSlot, intent) ? null : "unavailable");
     setActionNotice("Aksi terkonfirmasi.");
     setReason("");
     setAssignmentReason("");
     setEvidence("");
     setLoadVersion((x) => x + 1);
-    onChanged();
   }
   async function lockedAction(run: (controller: AbortController) => Promise<void>) {
     if (mutation.current) return;
@@ -397,119 +526,232 @@ function TicketPanel({
 
   return (
     <section aria-labelledby="p0a-detail-heading">
-      <h3 id="p0a-detail-heading">Detail tiket</h3>
-      <button disabled={busy} onClick={() => setLoadVersion((x) => x + 1)}>
-        Muat ulang tiket
-      </button>
-      {loadIssue && <p role="alert">{loadIssue}</p>}
-      <p role="status">{actionNotice}</p>
-      {pendingAction && pendingAction !== "unavailable" && (
-        <button disabled={busy} onClick={() => void checkAction()}>
-          Cek bukti aksi
+      <header className="p0a-detail-title">
+        <button className="p0a-back" type="button" ref={backButton} onClick={onBack}>
+          <Icon name="back" />
+          Kembali ke antrean
         </button>
+        <h1 id="p0a-detail-heading">{detail?.title ?? "Detail tiket"}</h1>
+        {detail && actions.includes("closed") && (
+          <button
+            type="button"
+            className="p0a-primary"
+            disabled={busy || !!pendingAction || !evidenceNote}
+            onClick={() => void act("closed")}
+          >
+            {actionNames.closed}
+          </button>
+        )}
+        <button disabled={busy} onClick={() => setLoadVersion((x) => x + 1)}>
+          Muat ulang tiket
+        </button>
+      </header>
+      {loadIssue && (
+        <p role="alert" className="p0a-detail-notice">
+          {loadIssue}
+        </p>
+      )}
+      <p role="status" className="p0a-detail-notice">
+        {actionNotice}
+      </p>
+      {pendingAction && pendingAction !== "unavailable" && (
+        <div className="p0a-detail-notice">
+          <button disabled={busy} onClick={() => void checkAction()}>
+            Cek bukti aksi
+          </button>
+        </div>
       )}
       {pendingAction === "unavailable" && (
-        <p role="alert">Status aksi tidak dapat dibaca. Mutasi ditahan.</p>
+        <p className="p0a-detail-notice" role="alert">
+          Status aksi tidak dapat dibaca. Mutasi ditahan.
+        </p>
+      )}
+      {!detail && !loadIssue && (
+        <p className="p0a-detail-notice" role="status">
+          Memuat detail tiket…
+        </p>
       )}
       {detail && (
-        <>
-          <h4>{detail.title}</h4>
-          <p>{detail.description}</p>
-          <dl>
-            <div>
-              <dt>ID tiket</dt>
-              <dd>{detail.ticket_id}</dd>
-            </div>
-            <div>
-              <dt>Status</dt>
-              <dd>{detail.state}</dd>
-            </div>
-            <div>
-              <dt>Versi</dt>
-              <dd>{detail.version}</dd>
-            </div>
-          </dl>
-          <fieldset disabled={busy || !!pendingAction}>
-            <legend>Aksi sesuai izin</legend>
-            {actions
-              .filter((a) => a === "manual_triage" || a === "in_progress" || a === "closed")
-              .map((a) => (
-                <button key={a} type="button" onClick={() => void act(a)}>
-                  {actionNames[a]}
+        <div className="p0a-detail-grid">
+          <div className="p0a-detail-main">
+            <div className="p0a-tabs" role="group" aria-label="Tampilan tiket">
+              <button
+                aria-pressed={!showEvidence || !hasEvidence}
+                onClick={() => setShowEvidence(false)}
+              >
+                Aktivitas
+              </button>
+              {evidenceNote && (
+                <button aria-pressed={showEvidence} onClick={() => setShowEvidence(true)}>
+                  Bukti
                 </button>
-              ))}
-            {actions.includes("manual_assign") && options && (
-              <>
-                <ChoiceField
-                  label="Kategori"
-                  value={categoryId}
-                  onChange={setCategoryId}
-                  rows={options.categories}
-                />
-                <ChoiceField
-                  label="Antrean"
-                  value={queueId}
-                  onChange={setQueueId}
-                  rows={options.queues}
-                />
-                <ChoiceField label="PIC" value={pic} onChange={setPic} rows={options.people} />
-                {!options.people.length && (
-                  <p>Belum ada PIC yang memenuhi syarat. Minta Team Lead berizin meninjau.</p>
+              )}
+            </div>
+            {(!showEvidence || !evidenceNote) && (
+              <div className="p0a-activity">
+                <div className="p0a-timeline-row">
+                  <span className="p0a-avatar" aria-hidden="true">
+                    <Icon name="file" />
+                  </span>
+                  <div>
+                    <strong>Laporan web</strong>
+                    <p>{detail.description}</p>
+                  </div>
+                </div>
+                {historyIssue ? (
+                  <p role="status">Riwayat aktivitas belum dapat dimuat.</p>
+                ) : !events ? (
+                  <p role="status">Memuat riwayat aktivitas…</p>
+                ) : (
+                  <ol>
+                    {events.map((entry) => (
+                      <li className="p0a-timeline-row" key={entry.event_id}>
+                        <span className="p0a-event-dot" aria-hidden="true" />
+                        <div>
+                          <strong>{eventLabels[entry.label] ?? "Perubahan tiket"}</strong>
+                          <small>
+                            <Time value={entry.at} />
+                          </small>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
                 )}
-                <label>
-                  Alasan penugasan
-                  <textarea
-                    value={assignmentReason}
-                    maxLength={500}
-                    onChange={(e) => setAssignmentReason(e.currentTarget.value)}
-                  />
-                </label>
-                <button
-                  type="button"
-                  disabled={!categoryId || !queueId || !pic || !assignmentReason.trim()}
-                  onClick={() => void act("manual_assign")}
-                >
-                  {actionNames.manual_assign}
-                </button>
-              </>
-            )}
-            {actions.includes("resolved") && (
-              <div>
-                <label>
-                  Bukti penyelesaian
-                  <textarea
-                    value={evidence}
-                    maxLength={500}
-                    onChange={(e) => setEvidence(e.currentTarget.value)}
-                  />
-                </label>
-                <button
-                  type="button"
-                  disabled={!evidence.trim()}
-                  onClick={() => void act("resolved")}
-                >
-                  {actionNames.resolved}
-                </button>
               </div>
             )}
-            {actions.includes("return") && (
-              <div>
-                <label>
-                  Alasan perbaikan
-                  <textarea
-                    value={reason}
-                    maxLength={500}
-                    onChange={(e) => setReason(e.currentTarget.value)}
-                  />
-                </label>
-                <button type="button" disabled={!reason.trim()} onClick={() => void act("return")}>
-                  {actionNames.return}
-                </button>
-              </div>
+            {evidenceNote && (
+              <article className="p0a-card p0a-evidence">
+                <strong>Bukti penyelesaian</strong>
+                <p>{evidenceNote}</p>
+              </article>
             )}
-            {!actions.length && <p>Tidak ada aksi yang tersedia.</p>}
-          </fieldset>
-        </>
+            <fieldset className="p0a-ticket-actions" disabled={busy || !!pendingAction}>
+              <legend>Aksi sesuai izin</legend>
+              {actions
+                .filter((a) => a === "manual_triage" || a === "in_progress")
+                .map((a) => (
+                  <button className="p0a-primary" key={a} type="button" onClick={() => void act(a)}>
+                    {actionNames[a]}
+                  </button>
+                ))}
+              {actions.includes("manual_assign") && options && (
+                <>
+                  <ChoiceField
+                    label="Kategori"
+                    value={categoryId}
+                    onChange={setCategoryId}
+                    rows={options.categories}
+                  />
+                  <ChoiceField
+                    label="Antrean"
+                    value={queueId}
+                    onChange={setQueueId}
+                    rows={options.queues}
+                  />
+                  <ChoiceField label="PIC" value={pic} onChange={setPic} rows={options.people} />
+                  {!options.people.length && (
+                    <p>Belum ada PIC yang memenuhi syarat. Minta Team Lead berizin meninjau.</p>
+                  )}
+                  <label>
+                    Alasan penugasan
+                    <textarea
+                      value={assignmentReason}
+                      maxLength={500}
+                      onChange={(e) => setAssignmentReason(e.currentTarget.value)}
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    disabled={!categoryId || !queueId || !pic || !assignmentReason.trim()}
+                    onClick={() => void act("manual_assign")}
+                  >
+                    {actionNames.manual_assign}
+                  </button>
+                </>
+              )}
+              {actions.includes("resolved") && (
+                <div>
+                  <label>
+                    Bukti penyelesaian
+                    <textarea
+                      value={evidence}
+                      maxLength={500}
+                      onChange={(e) => setEvidence(e.currentTarget.value)}
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    disabled={!evidence.trim()}
+                    onClick={() => void act("resolved")}
+                  >
+                    {actionNames.resolved}
+                  </button>
+                </div>
+              )}
+              {actions.includes("return") && (
+                <div>
+                  <label>
+                    Alasan perbaikan
+                    <textarea
+                      value={reason}
+                      maxLength={500}
+                      onChange={(e) => setReason(e.currentTarget.value)}
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    disabled={!reason.trim()}
+                    onClick={() => void act("return")}
+                  >
+                    {actionNames.return}
+                  </button>
+                </div>
+              )}
+              {!actions.length && <p>Tidak ada aksi yang tersedia.</p>}
+            </fieldset>
+          </div>
+          <aside className="p0a-context" aria-labelledby="p0a-context-heading">
+            <h2 id="p0a-context-heading">
+              <Icon name="file" />
+              Konteks tiket
+            </h2>
+            <div className="p0a-card">
+              <small>STATUS SAAT INI</small>
+              <p>
+                <TicketState state={detail.state} />
+              </p>
+              <dl>
+                <div>
+                  <dt>Antrean</dt>
+                  <dd>Antrean sintetis</dd>
+                </div>
+                <div>
+                  <dt>Versi</dt>
+                  <dd>{detail.version}</dd>
+                </div>
+              </dl>
+              <h3>Bukti penerimaan awal</h3>
+              <dl>
+                <div>
+                  <dt>Status awal</dt>
+                  <dd>
+                    <TicketState state="new" />
+                  </dd>
+                </div>
+                <div>
+                  <dt>Diterima</dt>
+                  <dd>
+                    <Time value={detail.received_at} />
+                  </dd>
+                </div>
+                <div>
+                  <dt>ID tiket</dt>
+                  <dd className="p0a-id">{detail.ticket_id}</dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+        </div>
       )}
     </section>
   );

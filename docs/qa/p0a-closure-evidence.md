@@ -38,3 +38,12 @@ Pada `c4f3954`, jalankan dari root checkout. Ini mengukur baseline sebelum integ
 4. Hasil kandidat di atas berlaku pada lapisan yang diuji, bukan hasil demo resmi. Undangan privat satu kali, retensi terjadwal, rotasi, dan ambang kapasitas belum dibuktikan. BA dan 89 kasus UAT P0A tidak diubah.
 
 [Acuan gate](../deployment-plan/02-release-gates-rollback.md) · [Status kartu](../task-breakdown/status.md) · [Rencana bukti kontrol](../task-breakdown/tl-s1-03-p0a-control-evidence-plan.md)
+
+### Penyesuaian frontend dari Figma V2
+
+Implementasi kandidat menggunakan frame Akses & laporan (Masuk, Pilih workspace, Buat laporan, Bukti penerimaan, dan intake mobile), Antrean tiket, dan Team Lead / Verifikasi. Palet, kepadatan, navigasi, status dan tata letak panel mengikuti desain. Konten menggunakan respons P0A lokal, bukan isi tiket dari mockup Figma. Enam ikon yang digunakan diekspor dari desain; pemberitahuan lisensi tersedia di `/lucide-license.txt`.
+
+- Antrean menyaring hasil yang sudah dimuat menurut status dan judul/ID. Tidak mengklaim pencarian server, pagination, atau waktu pembaruan. Baris menampilkan waktu penerimaan dari API.
+- Detail menampilkan riwayat yang tersedia dan bukti teks hanya dengan izin verifikasi. Aksi tidak ditampilkan ketika ID atau versi dari snapshot izin berbeda dari detail. Mutasi tetap diperiksa oleh server.
+- Nama PIC/pelapor, konteks historis rinci saat Return, catatan internal, dan layar di luar alur sintetis tidak ditampilkan sebagai data atau aksi palsu. Undangan sekali pakai, demo resmi, G2, dan UAT tetap belum dinyatakan selesai.
+- Bukti Chromium: alur 390 px dan 1216 px, fokus keyboard saat formulir berganti ke bukti dan kembali, pencarian ID, bukti untuk verifier, penolakan snapshot usang tanpa POST, dan alur OIDC–PostgreSQL. Pengujian tidak memakai data nyata atau deployment.

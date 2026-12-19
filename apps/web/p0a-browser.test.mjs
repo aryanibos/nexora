@@ -95,6 +95,8 @@ test(
       async function open(page) {
         await page.goto(origin + "/p0a");
         await page.getByLabel("Ruang kerja", { exact: true }).selectOption(ORG);
+        await page.getByRole("button", { name: "Buka workspace", exact: true }).click();
+        await page.getByRole("button", { name: "Buat laporan", exact: true }).first().click();
         await page.getByRole("heading", { name: "Buat laporan" }).waitFor();
       }
       const page = await context.newPage();
@@ -168,7 +170,8 @@ test(
         reads = 0,
         key = "",
         assigned = false,
-        badVersion = true;
+        badVersion = true,
+        staleSnapshot = true;
       const title = "Tiket tugas sintetis";
       await context.route("**/*", async (route) => {
         const request = route.request();
@@ -198,7 +201,12 @@ test(
           return json(200, { tickets: [row], next_cursor: null });
         if (url.pathname.endsWith("/tickets/" + TICKET)) return json(200, row);
         if (url.pathname.endsWith("/local/actions"))
-          return json(200, { actions: assigned ? [] : ["manual_assign"] });
+          return json(200, {
+            ticket_id: TICKET,
+            version: staleSnapshot ? 1 : row.version,
+            actions: assigned ? [] : ["manual_assign"],
+            ...(staleSnapshot ? { verification_evidence: "Bukti dari versi lain" } : {}),
+          });
         if (url.pathname.endsWith("/catalog"))
           return json(200, {
             categories: [{ id: TICKET, label: "Kategori" }],
@@ -232,9 +240,16 @@ test(
       async function open() {
         await page.goto(origin + "/p0a");
         await page.getByLabel("Ruang kerja", { exact: true }).selectOption(ORG);
+        await page.getByRole("button", { name: "Buka workspace", exact: true }).click();
         await page.getByRole("button", { name: title }).click();
       }
       await open();
+      await page.getByRole("alert").filter({ hasText: "Tiket berubah saat dimuat" }).waitFor();
+      assert.equal(await page.getByRole("button", { name: "Tetapkan PIC" }).count(), 0);
+      assert.equal(await page.getByText("Bukti dari versi lain").count(), 0);
+      assert.equal(writes, 0);
+      staleSnapshot = false;
+      await page.getByRole("button", { name: "Muat ulang tiket" }).click();
       await page.getByLabel("PIC", { exact: true }).selectOption(USER);
       const assign = page.getByRole("button", { name: "Tetapkan PIC" });
       assert.equal(await assign.isEnabled(), false);
